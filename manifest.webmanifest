@@ -1,20 +1,40 @@
 {
   "name": "مصري إنجلش — إنجليزي كل يوم",
   "short_name": "مصري إنجلش",
-  "description": "كورس إنجليزي يومي بالعربي: 28 يوم، كلمات وتركيبات وتدريب نطق.",
+  "description": "كورس إنجليزي يومي بالعربي: 84 يوم، كلمات وتركيبات وتدريب نطق.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#0D0B08",
   "theme_color": "#0D0B08",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "course-icon-book-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "course-icon-book-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "course-icon-book-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "course-icon-book-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "course-icon-book-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "course-icon-book-maskable-round-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
