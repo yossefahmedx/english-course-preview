@@ -1,6 +1,6 @@
 /* مصري إنجلش — app shell only. Never caches video, receipts or any server data. */
-const CACHE = 'masry-shell-mxrpamq1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png'];
+const CACHE = 'masry-shell-book2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './course-icon-book-192.png', './course-icon-book-512.png', './course-icon-book-maskable-round-512.png', './course-icon-book-180.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
