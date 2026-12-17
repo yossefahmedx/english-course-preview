@@ -1,0 +1,871 @@
+{
+ "level": 1,
+ "bucket": "audio",
+ "url_pattern": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/{words|sentences}/<slug>.mp3",
+ "count_words": 224,
+ "count_sentences": 116,
+ "words": {
+  "hello": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/hello.mp3",
+  "good morning": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/good-morning.mp3",
+  "please": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/please.mp3",
+  "thank you": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/thank-you.mp3",
+  "sorry": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sorry.mp3",
+  "excuse me": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/excuse-me.mp3",
+  "yes": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/yes.mp3",
+  "no": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/no.mp3",
+  "name": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/name.mp3",
+  "from": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/from.mp3",
+  "Egypt": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/egypt.mp3",
+  "student": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/student.mp3",
+  "teacher": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/teacher.mp3",
+  "job": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/job.mp3",
+  "friend": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/friend.mp3",
+  "city": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/city.mp3",
+  "phone": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/phone.mp3",
+  "car": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/car.mp3",
+  "brother": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/brother.mp3",
+  "sister": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sister.mp3",
+  "house": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/house.mp3",
+  "time": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/time.mp3",
+  "idea": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/idea.mp3",
+  "question": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/question.mp3",
+  "work": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/work.mp3",
+  "study": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/study.mp3",
+  "live": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/live.mp3",
+  "wake up": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/wake-up.mp3",
+  "sleep": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sleep.mp3",
+  "eat": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/eat.mp3",
+  "go": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/go.mp3",
+  "every day": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/every-day.mp3",
+  "morning": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/morning.mp3",
+  "night": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/night.mp3",
+  "early": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/early.mp3",
+  "late": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/late.mp3",
+  "office": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/office.mp3",
+  "school": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/school.mp3",
+  "always": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/always.mp3",
+  "usually": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/usually.mp3",
+  "what": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/what.mp3",
+  "where": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/where.mp3",
+  "when": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/when.mp3",
+  "who": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/who.mp3",
+  "why": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/why.mp3",
+  "how": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/how.mp3",
+  "how old": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/how-old.mp3",
+  "which": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/which.mp3",
+  "hour": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/hour.mp3",
+  "minute": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/minute.mp3",
+  "o'clock": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/oclock.mp3",
+  "quarter": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/quarter.mp3",
+  "clock": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/clock.mp3",
+  "afternoon": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/afternoon.mp3",
+  "evening": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/evening.mp3",
+  "meeting": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/meeting.mp3",
+  "and": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/and.mp3",
+  "but": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/but.mp3",
+  "or": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/or.mp3",
+  "so": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/so.mp3",
+  "because": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/because.mp3",
+  "also": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/also.mp3",
+  "okay": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/okay.mp3",
+  "again": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/again.mp3",
+  "father": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/father.mp3",
+  "mother": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/mother.mp3",
+  "son": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/son.mp3",
+  "daughter": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/daughter.mp3",
+  "wife": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/wife.mp3",
+  "husband": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/husband.mp3",
+  "family": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/family.mp3",
+  "children": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/children.mp3",
+  "price": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/price.mp3",
+  "pound": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/pound.mp3",
+  "dollar": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/dollar.mp3",
+  "cheap": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cheap.mp3",
+  "expensive": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/expensive.mp3",
+  "cash": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cash.mp3",
+  "card": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/card.mp3",
+  "change": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/change.mp3",
+  "big": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/big.mp3",
+  "small": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/small.mp3",
+  "new": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/new.mp3",
+  "old": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/old.mp3",
+  "tall": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/tall.mp3",
+  "short": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/short.mp3",
+  "beautiful": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/beautiful.mp3",
+  "difficult": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/difficult.mp3",
+  "room": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/room.mp3",
+  "kitchen": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/kitchen.mp3",
+  "table": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/table.mp3",
+  "door": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/door.mp3",
+  "window": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/window.mp3",
+  "under": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/under.mp3",
+  "on": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/on.mp3",
+  "next to": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/next-to.mp3",
+  "street": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/street.mp3",
+  "road": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/road.mp3",
+  "left": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/left.mp3",
+  "right": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/right.mp3",
+  "straight": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/straight.mp3",
+  "corner": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/corner.mp3",
+  "far": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/far.mp3",
+  "opposite": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/opposite.mp3",
+  "water": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/water.mp3",
+  "bread": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/bread.mp3",
+  "chicken": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/chicken.mp3",
+  "rice": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/rice.mp3",
+  "salad": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/salad.mp3",
+  "tea": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/tea.mp3",
+  "coffee": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/coffee.mp3",
+  "bill": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/bill.mp3",
+  "swim": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/swim.mp3",
+  "drive": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/drive.mp3",
+  "cook": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cook.mp3",
+  "speak": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/speak.mp3",
+  "read": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/read.mp3",
+  "write": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/write.mp3",
+  "help": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/help.mp3",
+  "understand": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/understand.mp3",
+  "first": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/first.mp3",
+  "then": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/then.mp3",
+  "after": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/after.mp3",
+  "before": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/before.mp3",
+  "finally": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/finally.mp3",
+  "start": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/start.mp3",
+  "finish": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/finish.mp3",
+  "break": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/break.mp3",
+  "yesterday": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/yesterday.mp3",
+  "last night": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/last-night.mp3",
+  "last week": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/last-week.mp3",
+  "ago": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/ago.mp3",
+  "born": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/born.mp3",
+  "young": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/young.mp3",
+  "tired": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/tired.mp3",
+  "happy": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/happy.mp3",
+  "visit": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/visit.mp3",
+  "watch": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/watch.mp3",
+  "call": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/call.mp3",
+  "walk": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/walk.mp3",
+  "talk": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/talk.mp3",
+  "listen": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/listen.mp3",
+  "wait": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/wait.mp3",
+  "arrive": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/arrive.mp3",
+  "went": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/went.mp3",
+  "had": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/had.mp3",
+  "saw": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/saw.mp3",
+  "ate": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/ate.mp3",
+  "bought": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/bought.mp3",
+  "came": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/came.mp3",
+  "made": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/made.mp3",
+  "took": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/took.mp3",
+  "did": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/did.mp3",
+  "didn't": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/didnt.mp3",
+  "weekend": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/weekend.mp3",
+  "holiday": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/holiday.mp3",
+  "party": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/party.mp3",
+  "trip": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/trip.mp3",
+  "wedding": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/wedding.mp3",
+  "last year": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/last-year.mp3",
+  "tomorrow": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/tomorrow.mp3",
+  "next week": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/next-week.mp3",
+  "next month": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/next-month.mp3",
+  "plan": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/plan.mp3",
+  "soon": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/soon.mp3",
+  "tonight": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/tonight.mp3",
+  "book": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/book.mp3",
+  "invite": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/invite.mp3",
+  "maybe": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/maybe.mp3",
+  "sure": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sure.mp3",
+  "promise": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/promise.mp3",
+  "later": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/later.mp3",
+  "free": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/free.mp3",
+  "busy": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/busy.mp3",
+  "together": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/together.mp3",
+  "immediately": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/immediately.mp3",
+  "now": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/now.mp3",
+  "at the moment": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/at-the-moment.mp3",
+  "still": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/still.mp3",
+  "wear": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/wear.mp3",
+  "look": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/look.mp3",
+  "sit": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sit.mp3",
+  "stand": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/stand.mp3",
+  "rain": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/rain.mp3",
+  "message": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/message.mp3",
+  "number": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/number.mp3",
+  "hold on": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/hold-on.mp3",
+  "line": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/line.mp3",
+  "wrong": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/wrong.mp3",
+  "hear": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/hear.mp3",
+  "call back": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/call-back.mp3",
+  "ring": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/ring.mp3",
+  "rule": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/rule.mp3",
+  "seat belt": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/seat-belt.mp3",
+  "smoke": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/smoke.mp3",
+  "park": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/park.mp3",
+  "quiet": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/quiet.mp3",
+  "emergency": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/emergency.mp3",
+  "exit": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/exit.mp3",
+  "allowed": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/allowed.mp3",
+  "better": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/better.mp3",
+  "worse": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/worse.mp3",
+  "bigger": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/bigger.mp3",
+  "smaller": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/smaller.mp3",
+  "cheaper": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cheaper.mp3",
+  "more expensive": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/more-expensive.mp3",
+  "than": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/than.mp3",
+  "the same": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/the-same.mp3",
+  "already": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/already.mp3",
+  "yet": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/yet.mp3",
+  "ever": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/ever.mp3",
+  "never": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/never.mp3",
+  "just": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/just.mp3",
+  "twice": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/twice.mp3",
+  "times": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/times.mp3",
+  "once": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/once.mp3",
+  "ready": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/ready.mp3",
+  "practice": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/practice.mp3",
+  "mistake": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/mistake.mp3",
+  "correct": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/correct.mp3",
+  "remember": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/remember.mp3",
+  "forget": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/forget.mp3",
+  "try": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/try.mp3",
+  "improve": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/improve.mp3"
+ },
+ "days": {
+  "1": [
+   {
+    "kind": "pattern",
+    "text": "I want to learn English.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d01-pattern-i-want-to-learn-english.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Hello. I want to learn English.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d01-speak1-hello-i-want-to-learn-english.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Excuse me, I want to ask a question.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d01-speak2-excuse-me-i-want-to-ask-a-question.mp3"
+   }
+  ],
+  "2": [
+   {
+    "kind": "pattern",
+    "text": "I'm from Egypt. I'm a student.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d02-pattern-im-from-egypt-im-a-student.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Hello. My name is Ahmed.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d02-speak1-hello-my-name-is-ahmed.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm from Egypt.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d02-speak2-im-from-egypt.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm a student.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d02-speak3-im-a-student.mp3"
+   }
+  ],
+  "3": [
+   {
+    "kind": "pattern",
+    "text": "I have a phone, but I don't have a car.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d03-pattern-i-have-a-phone-but-i-dont-have-a-car.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have a phone.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d03-speak1-i-have-a-phone.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have a sister.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d03-speak2-i-have-a-sister.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I don't have a car.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d03-speak3-i-dont-have-a-car.mp3"
+   }
+  ],
+  "4": [
+   {
+    "kind": "pattern",
+    "text": "I wake up at seven and I go to work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d04-pattern-i-wake-up-at-seven-and-i-go-to-work.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I wake up at eight.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d04-speak1-i-wake-up-at-eight.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I go to work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d04-speak2-i-go-to-work.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I study English every day.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d04-speak3-i-study-english-every-day.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I sleep at night.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d04-speak4-i-sleep-at-night.mp3"
+   }
+  ],
+  "5": [
+   {
+    "kind": "pattern",
+    "text": "She works in an office. He studies at night.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d05-pattern-she-works-in-an-office-he-studies-at-nig.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My brother works in an office.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d05-speak1-my-brother-works-in-an-office.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "He usually works late.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d05-speak2-he-usually-works-late.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My sister studies at school.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d05-speak3-my-sister-studies-at-school.mp3"
+   }
+  ],
+  "6": [
+   {
+    "kind": "pattern",
+    "text": "Do you work here? Does she speak English?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d06-pattern-do-you-work-here-does-she-speak-english.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Where are you from?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d06-speak1-where-are-you-from.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "What do you do?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d06-speak2-what-do-you-do.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Do you work here?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d06-speak3-do-you-work-here.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "How old are you?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d06-speak4-how-old-are-you.mp3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "pattern",
+    "text": "It's six thirty. I start work at seven o'clock.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d07-pattern-its-six-thirty-i-start-work-at-seven-ocl.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I wake up at six thirty.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d07-speak1-i-wake-up-at-six-thirty.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I start work at eight o'clock.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d07-speak2-i-start-work-at-eight-oclock.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have a meeting at four fifteen.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d07-speak3-i-have-a-meeting-at-four-fifteen.mp3"
+   }
+  ],
+  "8": [
+   {
+    "kind": "pattern",
+    "text": "I'm a student and I work at night, but I don't work on Friday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d08-pattern-im-a-student-and-i-work-at-night-but-i-d.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My name is Ahmed and I'm from Egypt.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d08-speak1-my-name-is-ahmed-and-im-from-egypt.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm a student, but I also work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d08-speak2-im-a-student-but-i-also-work.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I like tea and I don't like coffee.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d08-speak3-i-like-tea-and-i-dont-like-coffee.mp3"
+   }
+  ],
+  "9": [
+   {
+    "kind": "pattern",
+    "text": "This is my sister. Her name is Mona. My father's name is Ahmed.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d09-pattern-this-is-my-sister-her-name-is-mona-my-fa.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This is my father. His name is Ahmed.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d09-speak1-this-is-my-father-his-name-is-ahmed.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My mother works at home.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d09-speak2-my-mother-works-at-home.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have one brother and two sisters.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d09-speak3-i-have-one-brother-and-two-sisters.mp3"
+   }
+  ],
+  "10": [
+   {
+    "kind": "pattern",
+    "text": "How much is this bag? It's two hundred pounds.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d10-pattern-how-much-is-this-bag-its-two-hundred-pou.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "How much is this phone?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d10-speak1-how-much-is-this-phone.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "It's three thousand pounds.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d10-speak2-its-three-thousand-pounds.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "That's expensive.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d10-speak3-thats-expensive.mp3"
+   }
+  ],
+  "11": [
+   {
+    "kind": "pattern",
+    "text": "She has a small old house. It's beautiful.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d11-pattern-she-has-a-small-old-house-its-beautiful.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This is a small phone.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d11-speak1-this-is-a-small-phone.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My room is big.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d11-speak2-my-room-is-big.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This book is difficult.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d11-speak3-this-book-is-difficult.mp3"
+   }
+  ],
+  "12": [
+   {
+    "kind": "pattern",
+    "text": "There is a table in the kitchen. There are two windows in my room.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d12-pattern-there-is-a-table-in-the-kitchen-there-ar.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "There is a bed in my room.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d12-speak1-there-is-a-bed-in-my-room.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "There are two windows.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d12-speak2-there-are-two-windows.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "There is a small table next to the door.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d12-speak3-there-is-a-small-table-next-to-the-door.mp3"
+   }
+  ],
+  "13": [
+   {
+    "kind": "pattern",
+    "text": "Go straight and turn left at the corner. The bank is on the right.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d13-pattern-go-straight-and-turn-left-at-the-corner-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Go straight for two minutes.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d13-speak1-go-straight-for-two-minutes.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Turn right at the corner.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d13-speak2-turn-right-at-the-corner.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The pharmacy is on the left.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d13-speak3-the-pharmacy-is-on-the-left.mp3"
+   }
+  ],
+  "14": [
+   {
+    "kind": "pattern",
+    "text": "Can I have a chicken sandwich, please? And a glass of water.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d14-pattern-can-i-have-a-chicken-sandwich-please-and.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can I have chicken and rice, please?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d14-speak1-can-i-have-chicken-and-rice-please.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can I have a cup of tea, please?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d14-speak2-can-i-have-a-cup-of-tea-please.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can I have the bill, please?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d14-speak3-can-i-have-the-bill-please.mp3"
+   }
+  ],
+  "15": [
+   {
+    "kind": "pattern",
+    "text": "I can cook, but I can't drive.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d15-pattern-i-can-cook-but-i-cant-drive.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I can cook.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d15-speak1-i-can-cook.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I can drive a car.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d15-speak2-i-can-drive-a-car.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I can't swim.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d15-speak3-i-cant-swim.mp3"
+   }
+  ],
+  "16": [
+   {
+    "kind": "pattern",
+    "text": "First I wake up at seven. Then I have breakfast. After that I go to work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d16-pattern-first-i-wake-up-at-seven-then-i-have-bre.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "First I wake up at seven.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d16-speak1-first-i-wake-up-at-seven.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Then I go to work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d16-speak2-then-i-go-to-work.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "After that I study English for twenty minutes.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d16-speak3-after-that-i-study-english-for-twenty-mi.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Finally I sleep.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d16-speak4-finally-i-sleep.mp3"
+   }
+  ],
+  "17": [
+   {
+    "kind": "pattern",
+    "text": "I was at home yesterday. We were tired last night.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d17-pattern-i-was-at-home-yesterday-we-were-tired-la.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I was at work yesterday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d17-speak1-i-was-at-work-yesterday.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I was tired last night.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d17-speak2-i-was-tired-last-night.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My friends were happy.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d17-speak3-my-friends-were-happy.mp3"
+   }
+  ],
+  "18": [
+   {
+    "kind": "pattern",
+    "text": "I visited my family last week. I watched a film last night.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d18-pattern-i-visited-my-family-last-week-i-watched-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I visited my family.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d18-speak1-i-visited-my-family.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I watched a film.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d18-speak2-i-watched-a-film.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I talked to my friend for an hour.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d18-speak3-i-talked-to-my-friend-for-an-hour.mp3"
+   }
+  ],
+  "19": [
+   {
+    "kind": "pattern",
+    "text": "I went to the market and I bought some bread.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d19-pattern-i-went-to-the-market-and-i-bought-some-b.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I went to the market.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d19-speak1-i-went-to-the-market.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I bought some bread.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d19-speak2-i-bought-some-bread.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I saw my friend.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d19-speak3-i-saw-my-friend.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I had dinner at home.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d19-speak4-i-had-dinner-at-home.mp3"
+   }
+  ],
+  "20": [
+   {
+    "kind": "pattern",
+    "text": "Did you see Ahmed yesterday? Yes, I did.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d20-pattern-did-you-see-ahmed-yesterday-yes-i-did.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Did you work last weekend?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d20-speak1-did-you-work-last-weekend.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Did you see your friends?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d20-speak2-did-you-see-your-friends.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Yes, I did. / No, I didn't.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d20-speak3-yes-i-did-no-i-didnt.mp3"
+   }
+  ],
+  "21": [
+   {
+    "kind": "pattern",
+    "text": "I'm going to visit my uncle tomorrow. We're going to travel next week.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d21-pattern-im-going-to-visit-my-uncle-tomorrow-were.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm going to study tonight.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d21-speak1-im-going-to-study-tonight.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm going to visit my family next week.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d21-speak2-im-going-to-visit-my-family-next-week.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm going to book a trip next month.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d21-speak3-im-going-to-book-a-trip-next-month.mp3"
+   }
+  ],
+  "22": [
+   {
+    "kind": "pattern",
+    "text": "I'll call you later. I'll help you, I promise.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d22-pattern-ill-call-you-later-ill-help-you-i-promis.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'll call you tonight.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d22-speak1-ill-call-you-tonight.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'll help you with that.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d22-speak2-ill-help-you-with-that.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'll be there at eight.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d22-speak3-ill-be-there-at-eight.mp3"
+   }
+  ],
+  "23": [
+   {
+    "kind": "pattern",
+    "text": "I'm working now. She's talking on the phone.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d23-pattern-im-working-now-shes-talking-on-the-phone.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm sitting in my room.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d23-speak1-im-sitting-in-my-room.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My brother is watching TV.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d23-speak2-my-brother-is-watching-tv.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "It's raining outside.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d23-speak3-its-raining-outside.mp3"
+   }
+  ],
+  "24": [
+   {
+    "kind": "pattern",
+    "text": "Hello, can I speak to Mr Ahmed, please? This is Sara speaking.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d24-pattern-hello-can-i-speak-to-mr-ahmed-please-thi.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Hello, can I speak to Mr Ahmed, please?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d24-speak1-hello-can-i-speak-to-mr-ahmed-please.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Hold on, please.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d24-speak2-hold-on-please.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This is Ahmed speaking.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d24-speak3-this-is-ahmed-speaking.mp3"
+   }
+  ],
+  "25": [
+   {
+    "kind": "pattern",
+    "text": "You must wear a seat belt. You mustn't smoke here.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d25-pattern-you-must-wear-a-seat-belt-you-mustnt-smo.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "You must be quiet in the library.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d25-speak1-you-must-be-quiet-in-the-library.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "You mustn't smoke in the office.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d25-speak2-you-mustnt-smoke-in-the-office.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "You must show your ID at the exit.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d25-speak3-you-must-show-your-id-at-the-exit.mp3"
+   }
+  ],
+  "26": [
+   {
+    "kind": "pattern",
+    "text": "This phone is cheaper than that one. My car is older than yours.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d26-pattern-this-phone-is-cheaper-than-that-one-my-c.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My phone is newer than yours.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d26-speak1-my-phone-is-newer-than-yours.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This cafe is more expensive than that one.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d26-speak2-this-cafe-is-more-expensive-than-that-on.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Cairo is bigger than Giza.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d26-speak3-cairo-is-bigger-than-giza.mp3"
+   }
+  ],
+  "27": [
+   {
+    "kind": "pattern",
+    "text": "I have never been to London. Have you ever tried sushi?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d27-pattern-i-have-never-been-to-london-have-you-eve.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have visited Alexandria many times.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d27-speak1-i-have-visited-alexandria-many-times.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have never eaten sushi.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d27-speak2-i-have-never-eaten-sushi.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have just finished my work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d27-speak3-i-have-just-finished-my-work.mp3"
+   }
+  ],
+  "28": [
+   {
+    "kind": "pattern",
+    "text": "Let me tell you about my day. I woke up at seven, I went to work, and in the evening I studied English.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d28-pattern-let-me-tell-you-about-my-day-i-woke-up-a.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Let me tell you about my day. My name is Ahmed and I'm a student.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d28-speak1-let-me-tell-you-about-my-day-my-name-is-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I wake up at seven and I go to work.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d28-speak2-i-wake-up-at-seven-and-i-go-to-work.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Yesterday I visited my family.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d28-speak3-yesterday-i-visited-my-family.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Tomorrow I'm going to study English.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d28-speak4-tomorrow-im-going-to-study-english.mp3"
+   }
+  ]
+ }
+}
