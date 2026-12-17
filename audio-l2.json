@@ -1,0 +1,989 @@
+{
+ "level": 2,
+ "bucket": "audio",
+ "url_pattern": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/{words|sentences}/<slug>.mp3",
+ "count_words": 224,
+ "count_sentences": 116,
+ "words": {
+  "experience": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/experience.mp3",
+  "responsible for": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/responsible-for.mp3",
+  "company": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/company.mp3",
+  "manager": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/manager.mp3",
+  "department": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/department.mp3",
+  "role": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/role.mp3",
+  "skill": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/skill.mp3",
+  "client": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/client.mp3",
+  "these days": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/these-days.mp3",
+  "normally": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/normally.mp3",
+  "right now": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/right-now.mp3",
+  "temporary": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/temporary.mp3",
+  "permanent": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/permanent.mp3",
+  "currently": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/currently.mp3",
+  "this week": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/this-week.mp3",
+  "shift": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/shift.mp3",
+  "while": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/while.mp3",
+  "during": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/during.mp3",
+  "suddenly": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/suddenly.mp3",
+  "noise": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/noise.mp3",
+  "accident": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/accident.mp3",
+  "crash": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/crash.mp3",
+  "interrupt": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/interrupt.mp3",
+  "outage": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/outage.mp3",
+  "for": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/for.mp3",
+  "since": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/since.mp3",
+  "recently": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/recently.mp3",
+  "lately": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/lately.mp3",
+  "so far": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/so-far.mp3",
+  "whole": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/whole.mp3",
+  "couple": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/couple.mp3",
+  "a long time": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/a-long-time.mp3",
+  "last time": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/last-time.mp3",
+  "the other day": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/the-other-day.mp3",
+  "notice": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/notice.mp3",
+  "happen": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/happen.mp3",
+  "situation": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/situation.mp3",
+  "difference": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/difference.mp3",
+  "example": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/example.mp3",
+  "fact": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/fact.mp3",
+  "appointment": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/appointment.mp3",
+  "schedule": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/schedule.mp3",
+  "arrange": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/arrange.mp3",
+  "confirm": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/confirm.mp3",
+  "cancel": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cancel.mp3",
+  "postpone": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/postpone.mp3",
+  "deadline": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/deadline.mp3",
+  "available": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/available.mp3",
+  "advice": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/advice.mp3",
+  "suggest": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/suggest.mp3",
+  "recommend": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/recommend.mp3",
+  "opinion": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/opinion.mp3",
+  "careful": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/careful.mp3",
+  "risk": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/risk.mp3",
+  "instead": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/instead.mp3",
+  "definitely": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/definitely.mp3",
+  "the best": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/the-best.mp3",
+  "the worst": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/the-worst.mp3",
+  "the most": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/the-most.mp3",
+  "least": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/least.mp3",
+  "equal": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/equal.mp3",
+  "similar": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/similar.mp3",
+  "different": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/different.mp3",
+  "popular": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/popular.mp3",
+  "money": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/money.mp3",
+  "information": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/information.mp3",
+  "furniture": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/furniture.mp3",
+  "luggage": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/luggage.mp3",
+  "news": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/news.mp3",
+  "amount": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/amount.mp3",
+  "few": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/few.mp3",
+  "enough": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/enough.mp3",
+  "university": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/university.mp3",
+  "hospital": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/hospital.mp3",
+  "airport": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/airport.mp3",
+  "internet": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/internet.mp3",
+  "world": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/world.mp3",
+  "only": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/only.mp3",
+  "police": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/police.mp3",
+  "music": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/music.mp3",
+  "on time": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/on-time.mp3",
+  "in time": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/in-time.mp3",
+  "inside": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/inside.mp3",
+  "outside": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/outside.mp3",
+  "between": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/between.mp3",
+  "behind": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/behind.mp3",
+  "above": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/above.mp3",
+  "below": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/below.mp3",
+  "get up": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/get-up.mp3",
+  "turn on": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/turn-on.mp3",
+  "turn off": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/turn-off.mp3",
+  "look for": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/look-for.mp3",
+  "pick up": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/pick-up.mp3",
+  "give back": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/give-back.mp3",
+  "find out": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/find-out.mp3",
+  "put on": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/put-on.mp3",
+  "said": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/said.mp3",
+  "told": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/told.mp3",
+  "mention": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/mention.mp3",
+  "explain": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/explain.mp3",
+  "answer": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/answer.mp3",
+  "reply": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/reply.mp3",
+  "agree": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/agree.mp3",
+  "ask": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/ask.mp3",
+  "if": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/if.mp3",
+  "unless": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/unless.mp3",
+  "in case": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/in-case.mp3",
+  "probably": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/probably.mp3",
+  "possible": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/possible.mp3",
+  "depend on": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/depend-on.mp3",
+  "offer": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/offer.mp3",
+  "chance": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/chance.mp3",
+  "cause": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cause.mp3",
+  "effect": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/effect.mp3",
+  "boil": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/boil.mp3",
+  "freeze": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/freeze.mp3",
+  "melt": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/melt.mp3",
+  "heat": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/heat.mp3",
+  "temperature": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/temperature.mp3",
+  "degree": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/degree.mp3",
+  "enjoy": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/enjoy.mp3",
+  "avoid": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/avoid.mp3",
+  "decide": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/decide.mp3",
+  "hope": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/hope.mp3",
+  "need": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/need.mp3",
+  "prefer": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/prefer.mp3",
+  "mind": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/mind.mp3",
+  "stop": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/stop.mp3",
+  "person": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/person.mp3",
+  "thing": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/thing.mp3",
+  "place": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/place.mp3",
+  "reason": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/reason.mp3",
+  "someone": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/someone.mp3",
+  "something": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/something.mp3",
+  "everything": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/everything.mp3",
+  "nobody": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/nobody.mp3",
+  "problem": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/problem.mp3",
+  "solution": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/solution.mp3",
+  "complaint": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/complaint.mp3",
+  "refund": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/refund.mp3",
+  "delay": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/delay.mp3",
+  "damaged": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/damaged.mp3",
+  "missing": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/missing.mp3",
+  "error": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/error.mp3",
+  "could": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/could.mp3",
+  "would": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/would.mp3",
+  "favor": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/favor.mp3",
+  "borrow": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/borrow.mp3",
+  "lend": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/lend.mp3",
+  "permission": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/permission.mp3",
+  "handle": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/handle.mp3",
+  "extra": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/extra.mp3",
+  "extension": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/extension.mp3",
+  "transfer": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/transfer.mp3",
+  "voicemail": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/voicemail.mp3",
+  "urgent": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/urgent.mp3",
+  "reschedule": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/reschedule.mp3",
+  "contact": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/contact.mp3",
+  "reach": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/reach.mp3",
+  "details": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/details.mp3",
+  "subject": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/subject.mp3",
+  "attach": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/attach.mp3",
+  "attachment": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/attachment.mp3",
+  "regarding": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/regarding.mp3",
+  "sincerely": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sincerely.mp3",
+  "greeting": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/greeting.mp3",
+  "forward": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/forward.mp3",
+  "draft": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/draft.mp3",
+  "disagree": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/disagree.mp3",
+  "point": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/point.mp3",
+  "discuss": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/discuss.mp3",
+  "support": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/support.mp3",
+  "concern": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/concern.mp3",
+  "propose": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/propose.mp3",
+  "summarize": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/summarize.mp3",
+  "decision": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/decision.mp3",
+  "date": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/date.mp3",
+  "calendar": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/calendar.mp3",
+  "slot": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/slot.mp3",
+  "noon": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/noon.mp3",
+  "midnight": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/midnight.mp3",
+  "exactly": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/exactly.mp3",
+  "around": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/around.mp3",
+  "booked": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/booked.mp3",
+  "flight": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/flight.mp3",
+  "boarding pass": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/boarding-pass.mp3",
+  "gate": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/gate.mp3",
+  "passport": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/passport.mp3",
+  "reservation": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/reservation.mp3",
+  "check in": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/check-in.mp3",
+  "check out": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/check-out.mp3",
+  "terminal": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/terminal.mp3",
+  "headache": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/headache.mp3",
+  "fever": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/fever.mp3",
+  "cough": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/cough.mp3",
+  "pain": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/pain.mp3",
+  "medicine": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/medicine.mp3",
+  "prescription": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/prescription.mp3",
+  "pharmacy": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/pharmacy.mp3",
+  "symptom": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/symptom.mp3",
+  "size": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/size.mp3",
+  "receipt": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/receipt.mp3",
+  "try on": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/try-on.mp3",
+  "exchange": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/exchange.mp3",
+  "warranty": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/warranty.mp3",
+  "discount": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/discount.mp3",
+  "sale": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/sale.mp3",
+  "brand": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/brand.mp3",
+  "at first": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/at-first.mp3",
+  "meanwhile": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/meanwhile.mp3",
+  "afterwards": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/afterwards.mp3",
+  "in the end": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/in-the-end.mp3",
+  "as soon as": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/as-soon-as.mp3",
+  "until": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/until.mp3",
+  "by the time": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/by-the-time.mp3",
+  "eventually": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/eventually.mp3",
+  "progress": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/progress.mp3",
+  "confident": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/confident.mp3",
+  "fluently": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/fluently.mp3",
+  "accent": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/accent.mp3",
+  "effort": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/effort.mp3",
+  "result": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/result.mp3",
+  "goal": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/goal.mp3",
+  "level": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/words/level.mp3"
+ },
+ "sentences": {
+  "I work as a sales manager at Delta Company. I'm responsible for ten clients.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-pattern-i-work-as-a-sales-manager-at-delta-compa.mp3",
+  "I work as an accountant at a small company.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-speak1-i-work-as-an-accountant-at-a-small-compa.mp3",
+  "I'm responsible for the monthly reports.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-speak2-im-responsible-for-the-monthly-reports.mp3",
+  "I have three years of experience.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-speak3-i-have-three-years-of-experience.mp3",
+  "I usually work in the office, but these days I'm working from home.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-pattern-i-usually-work-in-the-office-but-these-d.mp3",
+  "I normally start work at nine.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-speak1-i-normally-start-work-at-nine.mp3",
+  "These days I'm working a night shift.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-speak2-these-days-im-working-a-night-shift.mp3",
+  "It's temporary.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-speak3-its-temporary.mp3",
+  "I was walking home when I saw the accident.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-pattern-i-was-walking-home-when-i-saw-the-accide.mp3",
+  "I was driving to work when my phone rang.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-speak1-i-was-driving-to-work-when-my-phone-rang.mp3",
+  "I stopped the car and answered.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-speak2-i-stopped-the-car-and-answered.mp3",
+  "It was an urgent call.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-speak3-it-was-an-urgent-call.mp3",
+  "I have worked here for three years. I have known him since 2020.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-pattern-i-have-worked-here-for-three-years-i-hav.mp3",
+  "I have worked in this company for two years.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-speak1-i-have-worked-in-this-company-for-two-ye.mp3",
+  "I have lived in Giza since 2019.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-speak2-i-have-lived-in-giza-since-2019.mp3",
+  "I have studied English for a month.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-speak3-i-have-studied-english-for-a-month.mp3",
+  "I have visited Alexandria. I went there last summer.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d33-pattern-i-have-visited-alexandria-i-went-there-l.mp3",
+  "I went to Cairo last Friday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d33-speak1-i-went-to-cairo-last-friday.mp3",
+  "I have been to Cairo many times.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d33-speak2-i-have-been-to-cairo-many-times.mp3",
+  "I'm meeting the manager at ten. I'm going to send the report after that.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-pattern-im-meeting-the-manager-at-ten-im-going-t.mp3",
+  "I'll call you back in five minutes.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-speak1-ill-call-you-back-in-five-minutes.mp3",
+  "I'm going to finish the report tonight.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-speak2-im-going-to-finish-the-report-tonight.mp3",
+  "I'm meeting the client on Thursday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-speak3-im-meeting-the-client-on-thursday.mp3",
+  "You should check the contract again. You'd better not miss the deadline.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-pattern-you-should-check-the-contract-again-youd.mp3",
+  "You should ask questions early.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-speak1-you-should-ask-questions-early.mp3",
+  "You'd better not send an email when you're angry.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-speak2-youd-better-not-send-an-email-when-youre.mp3",
+  "I recommend reading the contract twice.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-speak3-i-recommend-reading-the-contract-twice.mp3",
+  "This is the best offer we have. It's the most popular plan.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-pattern-this-is-the-best-offer-we-have-its-the-m.mp3",
+  "This one is the cheapest.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-speak1-this-one-is-the-cheapest.mp3",
+  "That one is the most popular.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-speak2-that-one-is-the-most-popular.mp3",
+  "The third one is similar, but the quality is different.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-speak3-the-third-one-is-similar-but-the-quality.mp3",
+  "How much money do you need? How many clients do you have?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-pattern-how-much-money-do-you-need-how-many-clie.mp3",
+  "How many clients do you have?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-speak1-how-many-clients-do-you-have.mp3",
+  "How much time do you need?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-speak2-how-much-time-do-you-need.mp3",
+  "We have enough information.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-speak3-we-have-enough-information.mp3",
+  "I work at a bank. The bank is near the airport.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-pattern-i-work-at-a-bank-the-bank-is-near-the-ai.mp3",
+  "I work at a hospital.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-speak1-i-work-at-a-hospital.mp3",
+  "The hospital is near my house.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-speak2-the-hospital-is-near-my-house.mp3",
+  "I listen to music every day.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-speak3-i-listen-to-music-every-day.mp3",
+  "The meeting is on Monday at nine in the morning.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-pattern-the-meeting-is-on-monday-at-nine-in-the-.mp3",
+  "The meeting is on Tuesday at ten.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-speak1-the-meeting-is-on-tuesday-at-ten.mp3",
+  "I was born in 2005.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-speak2-i-was-born-in-2005.mp3",
+  "The office is between the bank and the pharmacy.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-speak3-the-office-is-between-the-bank-and-the-p.mp3",
+  "Turn on the light. Turn it on. Pick up the kids. Pick them up.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-pattern-turn-on-the-light-turn-it-on-pick-up-the.mp3",
+  "I get up at seven.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak1-i-get-up-at-seven.mp3",
+  "I turn on my laptop.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak2-i-turn-on-my-laptop.mp3",
+  "I look for my keys every morning.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak3-i-look-for-my-keys-every-morning.mp3",
+  "I put on my jacket.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak4-i-put-on-my-jacket.mp3",
+  "He said he was busy. He told me he would call later.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-pattern-he-said-he-was-busy-he-told-me-he-would-.mp3",
+  "My manager told me the meeting was canceled.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-speak1-my-manager-told-me-the-meeting-was-cance.mp3",
+  "He said he would send the file.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-speak2-he-said-he-would-send-the-file.mp3",
+  "She asked if I was free on Monday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-speak3-she-asked-if-i-was-free-on-monday.mp3",
+  "If you send the file today, I will check it tomorrow.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-pattern-if-you-send-the-file-today-i-will-check-.mp3",
+  "If the client agrees, we will start on Monday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-speak1-if-the-client-agrees-we-will-start-on-mo.mp3",
+  "If we don't finish today, we will work on Saturday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-speak2-if-we-dont-finish-today-we-will-work-on-.mp3",
+  "I will call you in case anything changes.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-speak3-i-will-call-you-in-case-anything-changes.mp3",
+  "If you heat water, it boils.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-pattern-if-you-heat-water-it-boils.mp3",
+  "If you freeze water, it becomes ice.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-speak1-if-you-freeze-water-it-becomes-ice.mp3",
+  "If the temperature is below zero, the roads freeze.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-speak2-if-the-temperature-is-below-zero-the-roa.mp3",
+  "If you don't save your work, you lose it.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-speak3-if-you-dont-save-your-work-you-lose-it.mp3",
+  "I enjoy working with people. I want to learn more.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-pattern-i-enjoy-working-with-people-i-want-to-le.mp3",
+  "I enjoy learning new things.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak1-i-enjoy-learning-new-things.mp3",
+  "I don't mind working late.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak2-i-dont-mind-working-late.mp3",
+  "I want to improve my English.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak3-i-want-to-improve-my-english.mp3",
+  "I decided to study every day.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak4-i-decided-to-study-every-day.mp3",
+  "The man who called you is my manager. This is the app that I use.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-pattern-the-man-who-called-you-is-my-manager-thi.mp3",
+  "The person who helped me was my neighbor.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-speak1-the-person-who-helped-me-was-my-neighbor.mp3",
+  "This is the phone that I bought last month.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-speak2-this-is-the-phone-that-i-bought-last-mon.mp3",
+  "That's the place where we meet.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-speak3-thats-the-place-where-we-meet.mp3",
+  "There is a problem with my order. The box arrived damaged, so I'd like a refund.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-pattern-there-is-a-problem-with-my-order-the-box.mp3",
+  "There is a problem with my order.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-speak1-there-is-a-problem-with-my-order.mp3",
+  "Two items are missing from the box.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-speak2-two-items-are-missing-from-the-box.mp3",
+  "Could you send them or give me a refund?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-speak3-could-you-send-them-or-give-me-a-refund.mp3",
+  "Could you send me the file? Would you like some coffee?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-pattern-could-you-send-me-the-file-would-you-lik.mp3",
+  "Could you send me the report?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-speak1-could-you-send-me-the-report.mp3",
+  "Would you like me to handle it?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-speak2-would-you-like-me-to-handle-it.mp3",
+  "Could I borrow your charger?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-speak3-could-i-borrow-your-charger.mp3",
+  "Could you put me through to the sales department? Can I take a message?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-pattern-could-you-put-me-through-to-the-sales-de.mp3",
+  "Good morning, this is Ahmed from Delta Company.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-speak1-good-morning-this-is-ahmed-from-delta-co.mp3",
+  "Could you put me through to Mr Ahmed?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-speak2-could-you-put-me-through-to-mr-ahmed.mp3",
+  "Can I leave a message? My number is 0106 712 1687.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-speak3-can-i-leave-a-message-my-number-is-0106-.mp3",
+  "I am writing regarding the invoice. Please find the report attached.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-pattern-i-am-writing-regarding-the-invoice-pleas.mp3",
+  "Dear Mr Ahmed,": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak1-dear-mr-ahmed.mp3",
+  "I am writing regarding the meeting on Monday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak2-i-am-writing-regarding-the-meeting-on-mo.mp3",
+  "Could you confirm the time?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak3-could-you-confirm-the-time.mp3",
+  "Best regards, Ahmed": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak4-best-regards-ahmed.mp3",
+  "In my opinion, we should wait. I see your point, but the deadline is close.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-pattern-in-my-opinion-we-should-wait-i-see-your-.mp3",
+  "In my opinion, we need more time.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-speak1-in-my-opinion-we-need-more-time.mp3",
+  "I see your point, but the client is waiting.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-speak2-i-see-your-point-but-the-client-is-waiti.mp3",
+  "Can we discuss it and summarize the options?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-speak3-can-we-discuss-it-and-summarize-the-opti.mp3",
+  "Can we meet on Tuesday at noon? I'm booked until then.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-pattern-can-we-meet-on-tuesday-at-noon-im-booked.mp3",
+  "Can we meet on Wednesday at ten?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-speak1-can-we-meet-on-wednesday-at-ten.mp3",
+  "I'm booked on Monday morning.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-speak2-im-booked-on-monday-morning.mp3",
+  "The deadline is on March 3rd.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-speak3-the-deadline-is-on-march-3rd.mp3",
+  "I'd like to check in, please. Where is gate twelve?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-pattern-id-like-to-check-in-please-where-is-gate.mp3",
+  "I'd like to check in, please. Here is my passport.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-speak1-id-like-to-check-in-please-here-is-my-pa.mp3",
+  "I have a reservation for two nights.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-speak2-i-have-a-reservation-for-two-nights.mp3",
+  "What time is check out?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-speak3-what-time-is-check-out.mp3",
+  "I have a headache and a fever. I've had them for two days.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-pattern-i-have-a-headache-and-a-fever-ive-had-th.mp3",
+  "I have a cough and a sore throat.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-speak1-i-have-a-cough-and-a-sore-throat.mp3",
+  "I've had a fever since Monday.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-speak2-ive-had-a-fever-since-monday.mp3",
+  "Do I need a prescription for this medicine?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-speak3-do-i-need-a-prescription-for-this-medici.mp3",
+  "Do you have this shirt in a bigger size? I'd like to return this one.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-pattern-do-you-have-this-shirt-in-a-bigger-size-.mp3",
+  "Do you have this in a medium size?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-speak1-do-you-have-this-in-a-medium-size.mp3",
+  "Can I try it on?": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-speak2-can-i-try-it-on.mp3",
+  "I'd like to return this. Here is my receipt.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-speak3-id-like-to-return-this-here-is-my-receip.mp3",
+  "At first everything went well. Then the flight was delayed. In the end we arrived at midnight.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-pattern-at-first-everything-went-well-then-the-f.mp3",
+  "At first, I thought the meeting was at nine.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak1-at-first-i-thought-the-meeting-was-at-ni.mp3",
+  "Meanwhile, my manager called me.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak2-meanwhile-my-manager-called-me.mp3",
+  "Eventually, we moved it to ten.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak3-eventually-we-moved-it-to-ten.mp3",
+  "In the end, everything was fine.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak4-in-the-end-everything-was-fine.mp3",
+  "Let me tell you what happened at work. We had a problem with an order, so I called the client and we found a solution.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-pattern-let-me-tell-you-what-happened-at-work-we.mp3",
+  "Let me tell you what happened at work last week.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak1-let-me-tell-you-what-happened-at-work-la.mp3",
+  "We had a problem with a client order.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak2-we-had-a-problem-with-a-client-order.mp3",
+  "I was checking the file when I noticed an error.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak3-i-was-checking-the-file-when-i-noticed-a.mp3",
+  "In the end, we fixed it and the client was happy.": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak4-in-the-end-we-fixed-it-and-the-client-wa.mp3"
+ },
+ "days": {
+  "29": [
+   {
+    "kind": "pattern",
+    "text": "I work as a sales manager at Delta Company. I'm responsible for ten clients.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-pattern-i-work-as-a-sales-manager-at-delta-compa.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I work as an accountant at a small company.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-speak1-i-work-as-an-accountant-at-a-small-compa.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm responsible for the monthly reports.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-speak2-im-responsible-for-the-monthly-reports.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have three years of experience.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d29-speak3-i-have-three-years-of-experience.mp3"
+   }
+  ],
+  "30": [
+   {
+    "kind": "pattern",
+    "text": "I usually work in the office, but these days I'm working from home.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-pattern-i-usually-work-in-the-office-but-these-d.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I normally start work at nine.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-speak1-i-normally-start-work-at-nine.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "These days I'm working a night shift.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-speak2-these-days-im-working-a-night-shift.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "It's temporary.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d30-speak3-its-temporary.mp3"
+   }
+  ],
+  "31": [
+   {
+    "kind": "pattern",
+    "text": "I was walking home when I saw the accident.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-pattern-i-was-walking-home-when-i-saw-the-accide.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I was driving to work when my phone rang.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-speak1-i-was-driving-to-work-when-my-phone-rang.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I stopped the car and answered.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-speak2-i-stopped-the-car-and-answered.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "It was an urgent call.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d31-speak3-it-was-an-urgent-call.mp3"
+   }
+  ],
+  "32": [
+   {
+    "kind": "pattern",
+    "text": "I have worked here for three years. I have known him since 2020.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-pattern-i-have-worked-here-for-three-years-i-hav.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have worked in this company for two years.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-speak1-i-have-worked-in-this-company-for-two-ye.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have lived in Giza since 2019.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-speak2-i-have-lived-in-giza-since-2019.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have studied English for a month.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d32-speak3-i-have-studied-english-for-a-month.mp3"
+   }
+  ],
+  "33": [
+   {
+    "kind": "pattern",
+    "text": "I have visited Alexandria. I went there last summer.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d33-pattern-i-have-visited-alexandria-i-went-there-l.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I went to Cairo last Friday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d33-speak1-i-went-to-cairo-last-friday.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have been to Cairo many times.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d33-speak2-i-have-been-to-cairo-many-times.mp3"
+   }
+  ],
+  "34": [
+   {
+    "kind": "pattern",
+    "text": "I'm meeting the manager at ten. I'm going to send the report after that.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-pattern-im-meeting-the-manager-at-ten-im-going-t.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'll call you back in five minutes.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-speak1-ill-call-you-back-in-five-minutes.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm going to finish the report tonight.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-speak2-im-going-to-finish-the-report-tonight.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm meeting the client on Thursday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d34-speak3-im-meeting-the-client-on-thursday.mp3"
+   }
+  ],
+  "35": [
+   {
+    "kind": "pattern",
+    "text": "You should check the contract again. You'd better not miss the deadline.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-pattern-you-should-check-the-contract-again-youd.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "You should ask questions early.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-speak1-you-should-ask-questions-early.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "You'd better not send an email when you're angry.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-speak2-youd-better-not-send-an-email-when-youre.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I recommend reading the contract twice.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d35-speak3-i-recommend-reading-the-contract-twice.mp3"
+   }
+  ],
+  "36": [
+   {
+    "kind": "pattern",
+    "text": "This is the best offer we have. It's the most popular plan.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-pattern-this-is-the-best-offer-we-have-its-the-m.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This one is the cheapest.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-speak1-this-one-is-the-cheapest.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "That one is the most popular.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-speak2-that-one-is-the-most-popular.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The third one is similar, but the quality is different.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d36-speak3-the-third-one-is-similar-but-the-quality.mp3"
+   }
+  ],
+  "37": [
+   {
+    "kind": "pattern",
+    "text": "How much money do you need? How many clients do you have?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-pattern-how-much-money-do-you-need-how-many-clie.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "How many clients do you have?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-speak1-how-many-clients-do-you-have.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "How much time do you need?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-speak2-how-much-time-do-you-need.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "We have enough information.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d37-speak3-we-have-enough-information.mp3"
+   }
+  ],
+  "38": [
+   {
+    "kind": "pattern",
+    "text": "I work at a bank. The bank is near the airport.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-pattern-i-work-at-a-bank-the-bank-is-near-the-ai.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I work at a hospital.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-speak1-i-work-at-a-hospital.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The hospital is near my house.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-speak2-the-hospital-is-near-my-house.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I listen to music every day.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d38-speak3-i-listen-to-music-every-day.mp3"
+   }
+  ],
+  "39": [
+   {
+    "kind": "pattern",
+    "text": "The meeting is on Monday at nine in the morning.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-pattern-the-meeting-is-on-monday-at-nine-in-the-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The meeting is on Tuesday at ten.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-speak1-the-meeting-is-on-tuesday-at-ten.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I was born in 2005.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-speak2-i-was-born-in-2005.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The office is between the bank and the pharmacy.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d39-speak3-the-office-is-between-the-bank-and-the-p.mp3"
+   }
+  ],
+  "40": [
+   {
+    "kind": "pattern",
+    "text": "Turn on the light. Turn it on. Pick up the kids. Pick them up.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-pattern-turn-on-the-light-turn-it-on-pick-up-the.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I get up at seven.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak1-i-get-up-at-seven.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I turn on my laptop.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak2-i-turn-on-my-laptop.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I look for my keys every morning.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak3-i-look-for-my-keys-every-morning.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I put on my jacket.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d40-speak4-i-put-on-my-jacket.mp3"
+   }
+  ],
+  "41": [
+   {
+    "kind": "pattern",
+    "text": "He said he was busy. He told me he would call later.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-pattern-he-said-he-was-busy-he-told-me-he-would-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "My manager told me the meeting was canceled.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-speak1-my-manager-told-me-the-meeting-was-cance.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "He said he would send the file.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-speak2-he-said-he-would-send-the-file.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "She asked if I was free on Monday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d41-speak3-she-asked-if-i-was-free-on-monday.mp3"
+   }
+  ],
+  "42": [
+   {
+    "kind": "pattern",
+    "text": "If you send the file today, I will check it tomorrow.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-pattern-if-you-send-the-file-today-i-will-check-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "If the client agrees, we will start on Monday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-speak1-if-the-client-agrees-we-will-start-on-mo.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "If we don't finish today, we will work on Saturday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-speak2-if-we-dont-finish-today-we-will-work-on-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I will call you in case anything changes.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d42-speak3-i-will-call-you-in-case-anything-changes.mp3"
+   }
+  ],
+  "43": [
+   {
+    "kind": "pattern",
+    "text": "If you heat water, it boils.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-pattern-if-you-heat-water-it-boils.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "If you freeze water, it becomes ice.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-speak1-if-you-freeze-water-it-becomes-ice.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "If the temperature is below zero, the roads freeze.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-speak2-if-the-temperature-is-below-zero-the-roa.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "If you don't save your work, you lose it.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d43-speak3-if-you-dont-save-your-work-you-lose-it.mp3"
+   }
+  ],
+  "44": [
+   {
+    "kind": "pattern",
+    "text": "I enjoy working with people. I want to learn more.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-pattern-i-enjoy-working-with-people-i-want-to-le.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I enjoy learning new things.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak1-i-enjoy-learning-new-things.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I don't mind working late.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak2-i-dont-mind-working-late.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I want to improve my English.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak3-i-want-to-improve-my-english.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I decided to study every day.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d44-speak4-i-decided-to-study-every-day.mp3"
+   }
+  ],
+  "45": [
+   {
+    "kind": "pattern",
+    "text": "The man who called you is my manager. This is the app that I use.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-pattern-the-man-who-called-you-is-my-manager-thi.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The person who helped me was my neighbor.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-speak1-the-person-who-helped-me-was-my-neighbor.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "This is the phone that I bought last month.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-speak2-this-is-the-phone-that-i-bought-last-mon.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "That's the place where we meet.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d45-speak3-thats-the-place-where-we-meet.mp3"
+   }
+  ],
+  "46": [
+   {
+    "kind": "pattern",
+    "text": "There is a problem with my order. The box arrived damaged, so I'd like a refund.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-pattern-there-is-a-problem-with-my-order-the-box.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "There is a problem with my order.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-speak1-there-is-a-problem-with-my-order.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Two items are missing from the box.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-speak2-two-items-are-missing-from-the-box.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Could you send them or give me a refund?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d46-speak3-could-you-send-them-or-give-me-a-refund.mp3"
+   }
+  ],
+  "47": [
+   {
+    "kind": "pattern",
+    "text": "Could you send me the file? Would you like some coffee?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-pattern-could-you-send-me-the-file-would-you-lik.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Could you send me the report?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-speak1-could-you-send-me-the-report.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Would you like me to handle it?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-speak2-would-you-like-me-to-handle-it.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Could I borrow your charger?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d47-speak3-could-i-borrow-your-charger.mp3"
+   }
+  ],
+  "48": [
+   {
+    "kind": "pattern",
+    "text": "Could you put me through to the sales department? Can I take a message?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-pattern-could-you-put-me-through-to-the-sales-de.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Good morning, this is Ahmed from Delta Company.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-speak1-good-morning-this-is-ahmed-from-delta-co.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Could you put me through to Mr Ahmed?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-speak2-could-you-put-me-through-to-mr-ahmed.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can I leave a message? My number is 0106 712 1687.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d48-speak3-can-i-leave-a-message-my-number-is-0106-.mp3"
+   }
+  ],
+  "49": [
+   {
+    "kind": "pattern",
+    "text": "I am writing regarding the invoice. Please find the report attached.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-pattern-i-am-writing-regarding-the-invoice-pleas.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Dear Mr Ahmed,",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak1-dear-mr-ahmed.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I am writing regarding the meeting on Monday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak2-i-am-writing-regarding-the-meeting-on-mo.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Could you confirm the time?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak3-could-you-confirm-the-time.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Best regards, Ahmed",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d49-speak4-best-regards-ahmed.mp3"
+   }
+  ],
+  "50": [
+   {
+    "kind": "pattern",
+    "text": "In my opinion, we should wait. I see your point, but the deadline is close.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-pattern-in-my-opinion-we-should-wait-i-see-your-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "In my opinion, we need more time.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-speak1-in-my-opinion-we-need-more-time.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I see your point, but the client is waiting.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-speak2-i-see-your-point-but-the-client-is-waiti.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can we discuss it and summarize the options?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d50-speak3-can-we-discuss-it-and-summarize-the-opti.mp3"
+   }
+  ],
+  "51": [
+   {
+    "kind": "pattern",
+    "text": "Can we meet on Tuesday at noon? I'm booked until then.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-pattern-can-we-meet-on-tuesday-at-noon-im-booked.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can we meet on Wednesday at ten?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-speak1-can-we-meet-on-wednesday-at-ten.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'm booked on Monday morning.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-speak2-im-booked-on-monday-morning.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "The deadline is on March 3rd.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d51-speak3-the-deadline-is-on-march-3rd.mp3"
+   }
+  ],
+  "52": [
+   {
+    "kind": "pattern",
+    "text": "I'd like to check in, please. Where is gate twelve?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-pattern-id-like-to-check-in-please-where-is-gate.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'd like to check in, please. Here is my passport.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-speak1-id-like-to-check-in-please-here-is-my-pa.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have a reservation for two nights.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-speak2-i-have-a-reservation-for-two-nights.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "What time is check out?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d52-speak3-what-time-is-check-out.mp3"
+   }
+  ],
+  "53": [
+   {
+    "kind": "pattern",
+    "text": "I have a headache and a fever. I've had them for two days.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-pattern-i-have-a-headache-and-a-fever-ive-had-th.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I have a cough and a sore throat.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-speak1-i-have-a-cough-and-a-sore-throat.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I've had a fever since Monday.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-speak2-ive-had-a-fever-since-monday.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Do I need a prescription for this medicine?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d53-speak3-do-i-need-a-prescription-for-this-medici.mp3"
+   }
+  ],
+  "54": [
+   {
+    "kind": "pattern",
+    "text": "Do you have this shirt in a bigger size? I'd like to return this one.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-pattern-do-you-have-this-shirt-in-a-bigger-size-.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Do you have this in a medium size?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-speak1-do-you-have-this-in-a-medium-size.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Can I try it on?",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-speak2-can-i-try-it-on.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I'd like to return this. Here is my receipt.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d54-speak3-id-like-to-return-this-here-is-my-receip.mp3"
+   }
+  ],
+  "55": [
+   {
+    "kind": "pattern",
+    "text": "At first everything went well. Then the flight was delayed. In the end we arrived at midnight.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-pattern-at-first-everything-went-well-then-the-f.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "At first, I thought the meeting was at nine.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak1-at-first-i-thought-the-meeting-was-at-ni.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Meanwhile, my manager called me.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak2-meanwhile-my-manager-called-me.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Eventually, we moved it to ten.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak3-eventually-we-moved-it-to-ten.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "In the end, everything was fine.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d55-speak4-in-the-end-everything-was-fine.mp3"
+   }
+  ],
+  "56": [
+   {
+    "kind": "pattern",
+    "text": "Let me tell you what happened at work. We had a problem with an order, so I called the client and we found a solution.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-pattern-let-me-tell-you-what-happened-at-work-we.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "Let me tell you what happened at work last week.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak1-let-me-tell-you-what-happened-at-work-la.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "We had a problem with a client order.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak2-we-had-a-problem-with-a-client-order.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "I was checking the file when I noticed an error.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak3-i-was-checking-the-file-when-i-noticed-a.mp3"
+   },
+   {
+    "kind": "speaking",
+    "text": "In the end, we fixed it and the client was happy.",
+    "url": "https://sglznxfcemnzevemrsxn.supabase.co/storage/v1/object/public/audio/sentences/d56-speak4-in-the-end-we-fixed-it-and-the-client-wa.mp3"
+   }
+  ]
+ }
+}
