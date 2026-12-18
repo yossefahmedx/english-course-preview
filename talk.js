@@ -605,6 +605,7 @@ function mount(root) {
     }
     return `<div class="tk-card" style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px">
       <div class="tk-wave">${Array.from({ length: 18 }, (_, i) => `<i style="height:${8 + ((i * 7) % 16)}px;animation-delay:${i * 0.05}s"></i>`).join('')}</div>
+      <div class="tk-tiny" style="text-align:center;max-width:290px;color:#C9BDA6;line-height:1.7"><span class="tk-tick"></span>اللي بيتحفظ هو الكلام اللي المتصفح سمعه — نص بس، مش تسجيل صوت — مربوط بحسابك، وبيتبني منه تقريرك.</div>
       <button class="tk-mic" data-mic="1" aria-label="اتكلم">
         <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#241806" stroke-width="1.7"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
       </button>
