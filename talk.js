@@ -59,6 +59,7 @@ const ICONS = {
 
 const STORE_ATTEMPTS = 'masry.talk.attempts.v1';
 const STORE_WORDS = 'masry.talk.words.v1';
+const STORE_NUDGE = 'masry.talk.nudge.v1';
 
 function loadAttempts() {
   try { return JSON.parse(localStorage.getItem(STORE_ATTEMPTS) || '[]'); } catch (e) { return []; }
@@ -129,6 +130,21 @@ function edit1(a, b) {
   return true;
 }
 
+function daysSinceLast() {
+  const all = loadAttempts();
+  if (!all.length) return null;
+  const last = Math.max.apply(null, all.map(a => a.at || 0));
+  return Math.floor((Date.now() - last) / 864e5);
+}
+function nudgeState() {
+  const d = daysSinceLast();
+  if (d === null || d < 2) return null;
+  let seen = '';
+  try { seen = localStorage.getItem(STORE_NUDGE) || ''; } catch (e) {}
+  const today = new Date().toDateString();
+  if (seen === today) return null;
+  return { days: d };
+}
 function mascot(mood, size) {
   const eyes = mood === 'happy'
     ? '<path d="M40 46q5 -6 10 0" stroke="#2A1B07" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M70 46q5 -6 10 0" stroke="#2A1B07" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
@@ -268,10 +284,26 @@ function mount(root) {
     box.innerHTML = `
       <div class="tk-row"><h1>اتكلم معايا</h1><button class="tk-pill" data-report="1">تقريري ›</button></div>
       <div class="tk-small tk-muted" style="margin-top:-4px">اختار موقف، اسمع الجملة، وردّ بصوتك. مش امتحان، ده تدريب.</div>
-      <div class="tk-card" style="display:flex;gap:10px;align-items:center;padding:11px">
-        <div style="flex:none">${mascot('idle', 46)}</div>
-        <div class="tk-tiny" style="flex:1;color:#E7DCC6">أول مرة؟ ابدأ بـ«التعارف». أربع جمل بس، ومش هتتسجل ولا حاجة.</div>
-      </div>
+      ${(function () {
+        const nd = nudgeState();
+        if (!nd) return `<div class="tk-card" style="display:flex;gap:10px;align-items:center;padding:11px">
+          <div style="flex:none">${mascot('idle', 46)}</div>
+          <div class="tk-tiny" style="flex:1;color:#E7DCC6">أول مرة؟ ابدأ بـ«التعارف». أربع جمل بس، ومش هتتسجل ولا حاجة.</div>
+        </div>`;
+        return `<div class="tk-card" style="border-color:rgba(233,161,59,.4);background:linear-gradient(180deg,rgba(233,161,59,.12),rgba(233,161,59,.03));padding:13px">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="flex:none">${mascot('sad', 52)}</div>
+            <div style="flex:1">
+              <div class="tk-small" style="font-weight:600">وحشتني</div>
+              <div class="tk-tiny" style="margin-top:3px">${nd.days === 2 ? 'يومين' : ar(nd.days) + ' أيام'} من غير تدريب. مش محتاج تعوّض، خد ٤ جمل بس النهاردة.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:11px">
+            <button class="tk-btn" data-nudge-start="1" style="flex:1.4;padding:11px;font-size:13px">يلا نبدأ</button>
+            <button class="tk-btn ghost" data-nudge-later="1" style="flex:1;padding:11px;font-size:13px">مش النهاردة</button>
+          </div>
+        </div>`;
+      })()}
       ${SCENARIOS.map(s => `
         <button class="tk-scen" data-scen="${s.id}">
           <span class="tk-ic"><svg viewBox="0 0 24 24">${ICONS[s.icon] || ''}</svg></span>
@@ -282,6 +314,16 @@ function mount(root) {
         <div class="tk-card" style="padding:12px"><div class="tk-row"><div class="tk-small">${last.title} · ${last.ok} من ${last.total} صح</div><div class="tk-tiny" style="color:var(--green)">${last.ok >= last.total * 0.7 ? 'اتحسنت' : 'كمّل'}</div></div></div>` : ''}
       ${canListen() ? '' : '<div class="tk-card" style="padding:12px;border-color:rgba(240,179,87,.35);background:rgba(240,179,87,.06)"><div class="tk-tiny" style="color:#F8DCA9">الميك مش متاح على المتصفح ده. تقدر تكمّل بالكتابة، وكل حاجة تانية زي ما هي.</div></div>'}
     `;
+    const ns = box.querySelector('[data-nudge-start]');
+    if (ns) ns.addEventListener('click', () => {
+      const sc = SCENARIOS.find(x => x.id === 'intro') || SCENARIOS[0];
+      go({ view: 'talk', scenario: sc, idx: 0, heard: '', result: null, err: '', mode: canListen() ? 'mic' : 'type' });
+    });
+    const nl = box.querySelector('[data-nudge-later]');
+    if (nl) nl.addEventListener('click', () => {
+      try { localStorage.setItem(STORE_NUDGE, new Date().toDateString()); } catch (e) {}
+      draw();
+    });
     const rb = box.querySelector('[data-report]');
     if (rb) rb.addEventListener('click', () => go({ view: 'report' }));
     box.querySelectorAll('[data-scen]').forEach(b => b.addEventListener('click', () => {
@@ -294,43 +336,59 @@ function mount(root) {
   function currentLine() { return state.scenario.lines[state.idx]; }
 
 
-  function viewReport() {
+  function computeReport() {
     const all = loadAttempts();
     const day = 864e5;
     const now = Date.now();
-    const week = all.filter(a => a.at >= now - 7 * day);
-    const days = Array.from({ length: 7 }, (_, i) => {
+    const from = now - 7 * day;
+    const week = all.filter(a => (a.at || 0) >= from);
+    const bars = Array.from({ length: 7 }, (_, i) => {
       const d = new Date(now - (6 - i) * day);
-      const n = all.filter(a => new Date(a.at).toDateString() === d.toDateString()).length;
+      const n = week.filter(a => new Date(a.at || 0).toDateString() === d.toDateString()).length;
       return { label: ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'][d.getDay()], n: n };
     });
-    const max = Math.max(1, ...days.map(d => d.n));
-    const right = all.reduce((acc, a) => acc + (a.ok || 0), 0);
-    let stats = {};
-    try { stats = JSON.parse(localStorage.getItem(STORE_WORDS) || '{}'); } catch (e) { stats = {}; }
-    const weak = Object.entries(stats).filter(([, v]) => v.wrong > v.ok).sort((a, b) => b[1].wrong - a[1].wrong).slice(0, 4).map(([w]) => w);
-    const strong = Object.entries(stats).filter(([, v]) => v.ok >= 2 && v.wrong === 0).slice(0, 4).map(([w]) => w);
+    const attempts = week.length;
+    const wordsRight = week.reduce((acc, a) => acc + (a.ok || 0), 0);
+    const wordsTotal = week.reduce((acc, a) => acc + (a.total || 0), 0);
+    const daysActive = bars.filter(b => b.n > 0).length;
+    // words come from the same week's attempts, not from a separate tally
+    const tally = {};
+    week.forEach(a => (a.words || []).forEach(w => {
+      const k = String(w.w || '').toLowerCase();
+      if (!k) return;
+      const cur = tally[k] || { ok: 0, wrong: 0 };
+      if (w.flag === 'ok' || w.flag === 'close') cur.ok++; else cur.wrong++;
+      tally[k] = cur;
+    }));
+    const strong = Object.entries(tally).filter(([, v]) => v.ok >= 2 && v.wrong === 0).sort((a, b) => b[1].ok - a[1].ok).slice(0, 4).map(([w]) => w);
+    const weak = Object.entries(tally).filter(([, v]) => v.wrong > v.ok).sort((a, b) => b[1].wrong - a[1].wrong).slice(0, 4).map(([w]) => w);
+    return { all: all, week: week, bars: bars, attempts: attempts, wordsRight: wordsRight, wordsTotal: wordsTotal, daysActive: daysActive, strong: strong, weak: weak };
+  }
+
+  function viewReport() {
+    const r = computeReport();
+    const max = Math.max(1, ...r.bars.map(b => b.n));
     const box = document.createElement('div');
     box.style.cssText = 'display:flex;flex-direction:column;gap:12px';
     box.innerHTML = `
       <div class="tk-row"><h1>تقريري</h1><button class="tk-pill" data-backlist="1">‹ رجوع</button></div>
       <div class="tk-small tk-muted" style="margin-top:-4px">آخر ٧ أيام من تدريب الكلام، محسوب من محاولاتك على الجهاز ده.</div>
       <div style="display:flex;gap:8px">
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(week.length)}</div><div class="tk-tiny">محاولة</div></div>
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(right)}</div><div class="tk-tiny">كلمة صح</div></div>
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(days.filter(d => d.n > 0).length)}</div><div class="tk-tiny">يوم متدرّب</div></div>
+        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(r.attempts)}</div><div class="tk-tiny">محاولة</div></div>
+        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(r.wordsRight)}</div><div class="tk-tiny">كلمة صح</div></div>
+        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(r.daysActive)}</div><div class="tk-tiny">يوم متدرّب</div></div>
       </div>
       <div class="tk-card">
-        <div class="tk-row"><div class="tk-tiny"><span class="tk-tick"></span>الالتزام</div><div class="tk-tiny" style="color:var(--gold2)">${ar(days.filter(d => d.n > 0).length)} من ٧</div></div>
+        <div class="tk-row"><div class="tk-tiny"><span class="tk-tick"></span>الالتزام</div><div class="tk-tiny" style="color:var(--gold2)">${ar(r.daysActive)} من ٧</div></div>
         <div style="display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px">
-          ${days.map(d => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%">
-            <div style="width:100%;border-radius:6px 6px 3px 3px;height:${Math.max(4, Math.round(d.n / max * 62))}px;background:${d.n ? 'linear-gradient(180deg,rgba(233,161,59,.85),rgba(233,161,59,.28))' : 'rgba(255,241,214,.1)'}"></div>
-            <div class="tk-tiny" style="margin-top:6px">${d.label}</div></div>`).join('')}
+          ${r.bars.map(b => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%">
+            <div style="width:100%;border-radius:6px 6px 3px 3px;height:${Math.max(4, Math.round(b.n / max * 62))}px;background:${b.n ? 'linear-gradient(180deg,rgba(233,161,59,.85),rgba(233,161,59,.28))' : 'rgba(255,241,214,.1)'}"></div>
+            <div class="tk-tiny" style="margin-top:6px">${b.label}</div></div>`).join('')}
         </div>
       </div>
-      ${strong.length ? `<div class="tk-card" style="border-color:rgba(79,191,139,.3)"><div class="tk-tiny" style="color:#B9EFD5"><span class="tk-tick" style="background:#4FBF8B"></span>اتحسنت في</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${strong.join(' · ')}</div></div>` : ''}
-      ${weak.length ? `<div class="tk-card" style="border-color:rgba(240,179,87,.3)"><div class="tk-tiny" style="color:#F8DCA9"><span class="tk-tick" style="background:#F0B357"></span>محتاج شغل</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${weak.join(' · ')}</div><div class="tk-tiny" style="margin-top:9px">اتدرب عليهم في «في المطعم» أو «التعارف».</div></div>` : ''}
-      ${!all.length ? '<div class="tk-card"><div class="tk-small tk-muted">لسه مفيش محاولات. ابدأ موقف من «اتكلم معايا» وأول تقرير هيظهر هنا.</div></div>' : ''}
+      ${r.strong.length ? `<div class="tk-card" style="border-color:rgba(79,191,139,.3)"><div class="tk-tiny" style="color:#B9EFD5"><span class="tk-tick" style="background:#4FBF8B"></span>اتحسنت في</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${r.strong.join(' · ')}</div></div>` : ''}
+      ${r.weak.length ? `<div class="tk-card" style="border-color:rgba(240,179,87,.3)"><div class="tk-tiny" style="color:#F8DCA9"><span class="tk-tick" style="background:#F0B357"></span>محتاج شغل</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${r.weak.join(' · ')}</div><div class="tk-tiny" style="margin-top:9px">اتدرب عليهم في «في المطعم» أو «التعارف».</div></div>` : ''}
+      ${!r.all.length ? '<div class="tk-card"><div class="tk-small tk-muted">لسه مفيش محاولات. ابدأ موقف من «اتكلم معايا» وأول تقرير هيظهر هنا.</div></div>' : ''}
       <div class="tk-spacer"></div>
       <button class="tk-btn" data-backlist="1" style="margin-bottom:10px">ارجع للمواقف</button>
     `;
