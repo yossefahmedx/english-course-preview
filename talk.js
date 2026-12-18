@@ -1,0 +1,454 @@
+// مصري إنجلش — «اتكلم معايا»
+// Scripted speaking practice. Browser speech only: SpeechSynthesis for the app's
+// lines, SpeechRecognition for the student, with a typing fallback everywhere.
+// No paid service, no network call of our own.
+
+const SCENARIOS = [
+  {
+    id: 'restaurant', title: 'في المطعم', level: 'A1', minutes: 3,
+    icon: 'plate',
+    lines: [
+      { who: 'app', en: 'Good evening. A table for two?', ar: 'مساء الخير. طاولة لاتنين؟' },
+      { who: 'you', en: 'Yes, please. A table for two.', ar: 'أيوه لو سمحت. طاولة لاتنين.' },
+      { who: 'app', en: 'Can I see the menu, please?', ar: 'ممكن أشوف المنيو؟' },
+      { who: 'you', en: 'Here you are. The menu.', ar: 'اتفضل. المنيو.' },
+      { who: 'app', en: 'I would like a chicken sandwich.', ar: 'عايز ساندويتش فراخ.' },
+      { who: 'app', en: 'Can I have the bill, please?', ar: 'ممكن الحساب لو سمحت؟' }
+    ]
+  },
+  {
+    id: 'intro', title: 'التعارف', level: 'A1', minutes: 2,
+    icon: 'people',
+    lines: [
+      { who: 'app', en: 'Hi. What is your name?', ar: 'أهلاً. اسمك إيه؟' },
+      { who: 'you', en: 'My name is Youssef.', ar: 'اسمي يوسف.' },
+      { who: 'app', en: 'Nice to meet you.', ar: 'فرصة سعيدة.' },
+      { who: 'you', en: 'Nice to meet you too. Where are you from?', ar: 'فرصة سعيدة بيك. انت منين؟' }
+    ]
+  },
+  {
+    id: 'work', title: 'في الشغل', level: 'A2', minutes: 4,
+    icon: 'bag',
+    lines: [
+      { who: 'app', en: 'Good morning. Can you send me the report?', ar: 'صباح الخير. ممكن تبعتلي التقرير؟' },
+      { who: 'you', en: 'Sure. I will send it before noon.', ar: 'أكيد. هبعته قبل الظهر.' },
+      { who: 'app', en: 'Do you need anything from me?', ar: 'محتاج مني حاجة؟' },
+      { who: 'you', en: 'Yes. I need the numbers for last week.', ar: 'أيوه. محتاج أرقام الأسبوع اللي فات.' },
+      { who: 'app', en: 'I will send them now.', ar: 'هبعتهم دلوقتي.' }
+    ]
+  },
+  {
+    id: 'airport', title: 'في المطار', level: 'A2', minutes: 4,
+    icon: 'plane',
+    lines: [
+      { who: 'app', en: 'Can I see your passport, please?', ar: 'ممكن أشوف الباسبور لو سمحت؟' },
+      { who: 'you', en: 'Here is my passport.', ar: 'اتفضل الباسبور.' },
+      { who: 'app', en: 'How many bags do you have?', ar: 'عندك كام شنطة؟' },
+      { who: 'you', en: 'I have two bags.', ar: 'عندي شنطتين.' },
+      { who: 'app', en: 'Your gate is number twelve.', ar: 'بوابتك رقم اتناشر.' }
+    ]
+  }
+];
+
+const ICONS = {
+  plate: '<path d="M4 11h16M6 11a6 6 0 0 1 12 0M5 11v4h14v-4M9 15v3M15 15v3"/>',
+  people: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5M16 14c2.4.3 4 2 4 4"/>',
+  bag: '<path d="M4 7h16v11H4z"/><path d="M9 7V5h6v2M9 12h6"/>',
+  plane: '<path d="M2 16l20-6-3 6-4 1-2 4-2-3-4 1z"/>'
+};
+
+const STORE_ATTEMPTS = 'masry.talk.attempts.v1';
+const STORE_WORDS = 'masry.talk.words.v1';
+
+function loadAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORE_ATTEMPTS) || '[]'); } catch (e) { return []; }
+}
+function saveAttempt(a) {
+  const all = loadAttempts();
+  all.push(a);
+  try { localStorage.setItem(STORE_ATTEMPTS, JSON.stringify(all.slice(-400))); } catch (e) {}
+  // word stats
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem(STORE_WORDS) || '{}'); } catch (e) { stats = {}; }
+  (a.words || []).forEach(w => {
+    const k = w.w.toLowerCase();
+    const cur = stats[k] || { ok: 0, wrong: 0 };
+    if (w.flag === 'ok' || w.flag === 'close') cur.ok++; else cur.wrong++;
+    stats[k] = cur;
+  });
+  try { localStorage.setItem(STORE_WORDS, JSON.stringify(stats)); } catch (e) {}
+}
+
+function norm(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[.,!?;:"'’`،؛]/g, ' ')
+    .replace(/[^\w\s']/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Token-level alignment (LCS). Returns [{w, flag}] with flag ok | close | miss.
+function markWords(expected, heard) {
+  const E = norm(expected).split(' ').filter(Boolean);
+  const H = norm(heard).split(' ').filter(Boolean);
+  const m = E.length, n = H.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      dp[i][j] = E[i] === H[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const out = [];
+  let i = 0, j = 0;
+  while (i < m && j < n) {
+    if (E[i] === H[j]) { out.push({ w: E[i], flag: 'ok' }); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ w: E[i], flag: 'miss' }); i++; }
+    else { j++; }
+  }
+  while (i < m) { out.push({ w: E[i], flag: 'miss' }); i++; }
+  // words the recognizer got close (1 edit) but not exact, still marked miss above:
+  out.forEach(t => {
+    if (t.flag !== 'miss') return;
+    const near = H.some(h => h !== t.w && edit1(h, t.w));
+    if (near) t.flag = 'close';
+  });
+  return out;
+}
+function edit1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a === b) return true;
+  let i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (a.length > b.length) i++;
+    else if (a.length < b.length) j++;
+    else { i++; j++; }
+  }
+  return true;
+}
+
+function mascot(mood, size) {
+  const eyes = mood === 'happy'
+    ? '<path d="M40 46q5 -6 10 0" stroke="#2A1B07" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M70 46q5 -6 10 0" stroke="#2A1B07" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    : mood === 'sad'
+    ? '<path d="M40 48q5 5 10 0" stroke="#2A1B07" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M70 48q5 5 10 0" stroke="#2A1B07" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="45" cy="46" r="4.6" fill="#2A1B07"/><circle cx="75" cy="46" r="4.6" fill="#2A1B07"/><circle cx="46.6" cy="44.4" r="1.5" fill="#FFF6E4"/><circle cx="76.6" cy="44.4" r="1.5" fill="#FFF6E4"/>';
+  const mouth = mood === 'happy'
+    ? '<path d="M50 64q10 11 20 0" stroke="#2A1B07" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : mood === 'sad'
+    ? '<path d="M52 68q8 -7 16 0" stroke="#2A1B07" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : '<path d="M54 65q6 5 12 0" stroke="#2A1B07" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size + '" fill="none" aria-hidden="true">' +
+    '<path d="M30 40 L24 8 q0 -4 4 -2 L46 26" fill="#E9A13B" stroke="#2A1B07" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M28 30 L26 14 L38 25" fill="#F7D9A8"/>' +
+    '<path d="M90 40 L96 8 q0 -4 -4 -2 L74 26" fill="#E9A13B" stroke="#2A1B07" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M92 30 L94 14 L82 25" fill="#F7D9A8"/>' +
+    '<path d="M60 20 q26 0 30 26 q4 26 -12 38 q-18 14 -36 0 q-16 -12 -12 -38 q4 -26 30 -26z" fill="#E9A13B" stroke="#2A1B07" stroke-width="2.6"/>' +
+    '<path d="M60 62 q13 0 15 12 q-6 12 -15 12 q-9 0 -15 -12 q2 -12 15 -12z" fill="#F7D9A8" opacity=".95"/>' +
+    '<path d="M56 66 q4 -3 8 0 q-4 4 -8 0z" fill="#2A1B07"/>' + eyes + mouth +
+    '<circle cx="32" cy="58" r="5" fill="#E0735F" opacity=".28"/><circle cx="88" cy="58" r="5" fill="#E0735F" opacity=".28"/>' +
+    '</svg>';
+}
+
+const CSS = `
+.tk{--gold:#E9A13B;--gold2:#F3BB6A;--cream:#F3E6CE;--muted:#B9AE9B;--dim:#8F8577;--line:rgba(255,241,214,.12);--line2:rgba(255,241,214,.2);--green:#4FBF8B;--amber:#F0B357;--red:#E0735F;padding:0 16px 96px;display:flex;flex-direction:column;gap:12px;color:var(--cream)}
+.tk *{box-sizing:border-box}
+.tk h1,.tk .tk-h{font-family:'Alexandria',sans-serif;font-weight:600;margin:0;font-size:19px}
+.tk .tk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tk .tk-card{background:linear-gradient(180deg,rgba(255,241,214,.055),rgba(255,241,214,.02));border:1px solid var(--line);border-radius:18px;padding:14px}
+.tk .tk-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:11.5px;border:1px solid var(--line2);color:var(--cream);background:none;font-family:inherit}
+.tk .tk-pill.gold{background:rgba(233,161,59,.16);border-color:rgba(233,161,59,.45);color:var(--gold2)}
+.tk button.tk-pill{cursor:pointer}
+.tk .tk-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1b1205;font-weight:600;border-radius:14px;padding:14px;font-size:14px;border:0;font-family:inherit;width:100%;cursor:pointer}
+.tk .tk-btn.ghost{background:rgba(255,241,214,.05);border:1px solid var(--line2);color:var(--cream);font-weight:500}
+.tk .tk-tiny{font-size:11px;line-height:1.7;color:var(--dim)}
+.tk .tk-small{font-size:12.5px;line-height:1.75}
+.tk .tk-muted{color:var(--muted)}
+.tk .tk-en{direction:ltr;text-align:left}
+.tk .tk-tick{width:6px;height:6px;background:var(--gold);display:inline-block;margin-inline-end:7px;vertical-align:middle;border-radius:1px}
+.tk .tk-scen{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,241,214,.05),rgba(255,241,214,.015));width:100%;text-align:start;font-family:inherit;color:inherit;cursor:pointer}
+.tk .tk-ic{width:42px;height:42px;border-radius:13px;background:rgba(233,161,59,.14);border:1px solid rgba(233,161,59,.3);display:grid;place-items:center;flex:none}
+.tk .tk-ic svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.6}
+.tk .tk-scen h3{font-size:13.5px;font-weight:600;margin:0;font-family:'Alexandria',sans-serif}
+.tk .tk-meta{font-size:10.5px;color:var(--dim);margin-top:2px}
+.tk .tk-bubble{background:#1E1913;border:1px solid var(--line);border-radius:16px;padding:11px 13px;font-size:12.5px;line-height:1.75;color:#EFE3CB}
+.tk .tk-mic{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#F7C878,#E9A13B 60%,#CE8C2A);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(233,161,59,.1),0 0 0 22px rgba(233,161,59,.05),0 14px 30px rgba(0,0,0,.5);border:0;cursor:pointer}
+.tk .tk-wave{display:flex;align-items:center;gap:3px;height:26px}
+.tk .tk-wave i{display:block;width:3px;border-radius:2px;background:var(--gold);opacity:.9;animation:tk-w .9s ease-in-out infinite alternate}
+@keyframes tk-w{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+.tk .tk-chipw{display:inline-flex;align-items:center;padding:6px 10px;border-radius:9px;font-size:13.5px;margin:0 0 6px 6px;border:1px solid transparent}
+.tk .tk-chipw.ok{background:rgba(79,191,139,.14);border-color:rgba(79,191,139,.4);color:#B9EFD5}
+.tk .tk-chipw.close{background:rgba(240,179,87,.14);border-color:rgba(240,179,87,.45);color:#F8DCA9}
+.tk .tk-chipw.miss{background:rgba(224,115,95,.13);border-color:rgba(224,115,95,.4);color:#F2BCAF;text-decoration:line-through}
+.tk .tk-input{display:flex;align-items:center;gap:10px;background:#1E1913;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;font-size:14px;width:100%;color:var(--cream);font-family:inherit;direction:ltr;text-align:left}
+.tk .tk-input:focus{outline:none;border-color:var(--gold)}
+.tk .tk-prog{height:5px;border-radius:3px;background:rgba(255,241,214,.12);overflow:hidden}
+.tk .tk-prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:3px}
+.tk .tk-spacer{flex:1;min-height:6px}
+`;
+
+let mounted = false;
+function ensureCss() {
+  if (mounted) return;
+  const st = document.createElement('style');
+  st.id = 'tk-style';
+  st.textContent = CSS;
+  document.head.appendChild(st);
+  mounted = true;
+}
+
+// ---------- speech ----------
+function pickVoice() {
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  return vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+function canSpeak() { return !!window.speechSynthesis; }
+function speak(text) {
+  if (!canSpeak()) return false;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if (v) u.voice = v;
+    u.lang = (v && v.lang) || 'en-US';
+    u.rate = 0.92;
+    speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function canListen() { return !!SR; }
+
+// ---------- views ----------
+function mount(root) {
+  ensureCss();
+  const state = { view: 'list', scenario: null, idx: 0, mode: canListen() ? 'mic' : 'type', heard: '', result: null, listening: false, err: '' };
+  let rec = null;
+
+  function go(next) { Object.assign(state, next); draw(); }
+
+  function draw() {
+    root.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'tk';
+    root.appendChild(wrap);
+    if (state.view === 'list') wrap.appendChild(viewList());
+    else wrap.appendChild(viewTalk());
+  }
+
+  function viewList() {
+    const box = document.createElement('div');
+    box.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+    const attempts = loadAttempts();
+    const last = attempts[attempts.length - 1];
+    box.innerHTML = `
+      <div class="tk-row"><h1>اتكلم معايا</h1><div class="tk-pill">تدريب صوتي</div></div>
+      <div class="tk-small tk-muted" style="margin-top:-4px">اختار موقف، اسمع الجملة، وردّ بصوتك. مش امتحان، ده تدريب.</div>
+      <div class="tk-card" style="display:flex;gap:10px;align-items:center;padding:11px">
+        <div style="flex:none">${mascot('idle', 46)}</div>
+        <div class="tk-tiny" style="flex:1;color:#E7DCC6">أول مرة؟ ابدأ بـ«التعارف». أربع جمل بس، ومش هتتسجل ولا حاجة.</div>
+      </div>
+      ${SCENARIOS.map(s => `
+        <button class="tk-scen" data-scen="${s.id}">
+          <span class="tk-ic"><svg viewBox="0 0 24 24">${ICONS[s.icon] || ''}</svg></span>
+          <span style="flex:1"><h3>${s.title}</h3><div class="tk-meta">${s.lines.length} جمل · ${s.level} · ${s.minutes} دقايق</div></span>
+          <span class="tk-pill gold" style="padding:4px 9px">ابدأ</span>
+        </button>`).join('')}
+      ${last ? `<div class="tk-row" style="margin-top:4px"><div class="tk-tiny"><span class="tk-tick"></span>آخر مرة</div><div class="tk-tiny" style="color:var(--dim)">${last.title || ''}</div></div>
+        <div class="tk-card" style="padding:12px"><div class="tk-row"><div class="tk-small">${last.title} · ${last.ok} من ${last.total} صح</div><div class="tk-tiny" style="color:var(--green)">${last.ok >= last.total * 0.7 ? 'اتحسنت' : 'كمّل'}</div></div></div>` : ''}
+      ${canListen() ? '' : '<div class="tk-card" style="padding:12px;border-color:rgba(240,179,87,.35);background:rgba(240,179,87,.06)"><div class="tk-tiny" style="color:#F8DCA9">الميك مش متاح على المتصفح ده. تقدر تكمّل بالكتابة، وكل حاجة تانية زي ما هي.</div></div>'}
+    `;
+    box.querySelectorAll('[data-scen]').forEach(b => b.addEventListener('click', () => {
+      const s = SCENARIOS.find(x => x.id === b.getAttribute('data-scen'));
+      go({ view: 'talk', scenario: s, idx: 0, heard: '', result: null, err: '', mode: canListen() ? 'mic' : 'type' });
+    }));
+    return box;
+  }
+
+  function currentLine() { return state.scenario.lines[state.idx]; }
+
+  function viewTalk() {
+    const s = state.scenario;
+    const line = currentLine();
+    const box = document.createElement('div');
+    box.style.cssText = 'display:flex;flex-direction:column;gap:11px';
+    const youLines = s.lines.filter(l => l.who === 'you').length;
+    const youIdx = s.lines.slice(0, state.idx + 1).filter(l => l.who === 'you').length;
+    box.innerHTML = `
+      <div class="tk-row">
+        <button class="tk-pill" data-back="1">× خروج</button>
+        <div class="tk-small tk-muted">${s.title} · جملة ${Math.max(1, youIdx)} من ${youLines}</div>
+        <div class="tk-tiny" style="color:var(--dim)">${s.level}</div>
+      </div>
+      <div class="tk-card" style="padding:13px">
+        <div class="tk-row"><div class="tk-tiny" style="color:var(--dim)">${line.who === 'app' ? 'اللي قدامك' : 'دورك'}</div>
+          <button class="tk-pill" data-say="1" style="padding:4px 9px">▸ اسمع</button></div>
+        <div class="tk-en" style="font-size:17px;margin-top:9px;line-height:1.5">${line.en}</div>
+        <div class="tk-tiny" style="margin-top:7px;color:var(--dim)">${line.ar}</div>
+      </div>
+      ${state.result ? feedback() : (line.who === 'app' ? appTurn() : youTurn())}
+    `;
+    box.querySelector('[data-back]').addEventListener('click', () => go({ view: 'list', result: null }));
+    const say = box.querySelector('[data-say]');
+    if (say) say.addEventListener('click', () => { if (!speak(line.en)) state.err = 'الصوت مش متاح على المتصفح ده'; });
+    wireTurn(box);
+    return box;
+  }
+
+  function appTurn() {
+    return `<div class="tk-card" style="padding:14px">
+      <div class="tk-small tk-muted">اسمع الجملة، وبعدين دوس «دوري» وردّ.</div>
+      <button class="tk-btn" data-next="1" style="margin-top:12px">دوري ›</button>
+    </div>`;
+  }
+
+  function youTurn() {
+    if (state.mode === 'type') {
+      return `<div class="tk-card" style="padding:14px">
+        <div class="tk-tiny"><span class="tk-tick"></span>اكتب ردّك بالإنجليزي</div>
+        <input class="tk-input" id="tk-type" style="margin-top:10px" placeholder="type your answer" value="${escapeAttr(state.heard)}" />
+        <div class="tk-tiny" style="margin-top:9px">الكتابة بتحسبلك برضه في التقرير، بس مش في تمرين النطق.</div>
+        <button class="tk-btn" data-send="1" style="margin-top:12px">ابعت</button>
+      </div>`;
+    }
+    return `<div class="tk-card" style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div class="tk-wave">${Array.from({ length: 18 }, (_, i) => `<i style="height:${8 + ((i * 7) % 16)}px;animation-delay:${i * 0.05}s"></i>`).join('')}</div>
+      <button class="tk-mic" data-mic="1" aria-label="اتكلم">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#241806" stroke-width="1.7"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+      </button>
+      <div class="tk-small" style="color:var(--gold2)">${state.listening ? 'بتسمعك… اتكلم عادي' : 'دوس على الميك واتكلم'}</div>
+      <div class="tk-tiny" style="text-align:center;max-width:280px">قول الجملة كاملة. لو اتلخبطت، سيب الميك وسيبه يسمع تاني.</div>
+      ${state.err ? `<div class="tk-tiny" style="color:#F8DCA9;text-align:center">${state.err}</div>` : ''}
+      <button class="tk-pill" data-type="1">⌨ اكتب بدل ما تتكلم</button>
+    </div>`;
+  }
+
+  function feedback() {
+    const r = state.result;
+    return `<div class="tk-card" style="padding:14px;border-color:rgba(233,161,59,.35)">
+      <div class="tk-row"><div class="tk-tiny" style="color:var(--gold2)"><span class="tk-tick"></span>اللي سمعته منك</div><div class="tk-tiny" style="color:var(--gold2)">${r.ok} من ${r.total} محسوبة صح</div></div>
+      <div style="margin-top:11px;display:flex;flex-wrap:wrap;direction:ltr;justify-content:flex-start">
+        ${r.words.map(w => `<span class="tk-chipw ${w.flag}">${escapeHtml(w.w)}</span>`).join('')}
+      </div>
+      <div class="tk-tiny" style="margin-top:7px;padding-top:8px;border-top:1px solid var(--line)">أخضر = صح · برتقالي = قريبة ومحسوبة صح · أحمر = مش وصلتني</div>
+      <div class="tk-card" style="margin-top:12px;padding:12px;background:rgba(255,241,214,.03)">
+        <div class="tk-tiny" style="color:var(--dim)"><span class="tk-tick"></span>الجملة الصح</div>
+        <div class="tk-en" style="font-size:14.5px;margin-top:6px">${r.expected}</div>
+        <button class="tk-pill" data-say2="1" style="padding:4px 9px;margin-top:9px">▸ اسمعها</button>
+      </div>
+      <div style="display:flex;gap:9px;margin-top:12px">
+        <button class="tk-btn ghost" data-retry="1" style="flex:1">جرّب تاني</button>
+        <button class="tk-btn" data-nextline="1" style="flex:1.3">كمّل</button>
+      </div>
+    </div>`;
+  }
+
+  function wireTurn(box) {
+    const back = box.querySelector('[data-back]');
+    const next = box.querySelector('[data-next]');
+    if (next) next.addEventListener('click', () => go({ idx: state.idx + 1, result: null, heard: '' }));
+    const mic = box.querySelector('[data-mic]');
+    if (mic) mic.addEventListener('click', startListening);
+    const typeBtn = box.querySelector('[data-type]');
+    if (typeBtn) typeBtn.addEventListener('click', () => go({ mode: 'type', err: '' }));
+    const send = box.querySelector('[data-send]');
+    const inp = box.querySelector('#tk-type');
+    if (inp) {
+      inp.addEventListener('input', () => { state.heard = inp.value; });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') doMark(inp.value); });
+      setTimeout(() => inp.focus(), 50);
+    }
+    if (send) send.addEventListener('click', () => doMark((inp && inp.value) || state.heard));
+    const retry = box.querySelector('[data-retry]');
+    if (retry) retry.addEventListener('click', () => go({ result: null, heard: '', listening: false }));
+    const nextline = box.querySelector('[data-nextline]');
+    if (nextline) nextline.addEventListener('click', () => {
+      const s = state.scenario;
+      let i = state.idx + 1;
+      while (i < s.lines.length && s.lines[i].who !== 'you') i++;
+      if (i >= s.lines.length) { go({ view: 'list', result: null }); return; }
+      go({ idx: i, result: null, heard: '' });
+    });
+    const say2 = box.querySelector('[data-say2]');
+    if (say2) say2.addEventListener('click', () => speak(state.result.expected));
+  }
+
+  function doMark(heard) {
+    const expected = currentLine().en;
+    const words = markWords(expected, heard || '');
+    const ok = words.filter(w => w.flag === 'ok' || w.flag === 'close').length;
+    const total = words.length || 1;
+    state.result = { words, ok, total, expected, heard };
+    state.heard = heard || '';
+    saveAttempt({
+      at: Date.now(), scenario: state.scenario.id, title: state.scenario.title,
+      line: state.idx, expected, heard: heard || '', mode: state.mode, ok, total,
+      words
+    });
+    draw();
+  }
+
+  function startListening() {
+    if (!SR) { go({ mode: 'type', err: 'الميك مش متاح على المتصفح ده' }); return; }
+    if (state.listening && rec) { try { rec.stop(); } catch (e) {} return; }
+    try {
+      rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      let finalText = '';
+      rec.onstart = () => { state.listening = true; state.err = ''; draw(); };
+      rec.onresult = ev => {
+        let txt = '';
+        for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + ' ';
+        finalText = txt.trim();
+      };
+      rec.onerror = ev => {
+        state.listening = false;
+        const code = (ev && ev.error) || '';
+        state.err = code === 'not-allowed' ? 'محتاج إذن الميك. لو رفضته، استخدم الكتابة.'
+          : code === 'no-speech' ? 'مسعتش حاجة. جرّب تاني.'
+          : code === 'network' ? 'النت قطع التسجيل. جرّب تاني أو اكتب.'
+          : 'الميك مش شغال دلوقتي.';
+        draw();
+      };
+      rec.onend = () => {
+        state.listening = false;
+        if (finalText) doMark(finalText);
+        else draw();
+      };
+      rec.start();
+    } catch (e) {
+      go({ mode: 'type', err: 'الميك مش متاح دلوقتي' });
+    }
+  }
+
+  draw();
+  return {
+    unmount() {
+      try { if (rec) rec.stop(); } catch (e) {}
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    }
+  };
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+// ---------- helpers used by the home screen and the report (stages 2-4) ----------
+function weeklySummary() {
+  const all = loadAttempts();
+  const since = Date.now() - 7 * 864e5;
+  const week = all.filter(a => a.at >= since);
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem(STORE_WORDS) || '{}'); } catch (e) { stats = {}; }
+  const weak = Object.entries(stats).filter(([, v]) => v.wrong > v.ok).sort((a, b) => b[1].wrong - a[1].wrong).slice(0, 5).map(([w]) => w);
+  const strong = Object.entries(stats).filter(([, v]) => v.ok >= 2 && v.wrong === 0).slice(0, 5).map(([w]) => w);
+  return { attempts: week.length, weak, strong, days: new Set(week.map(a => new Date(a.at).toDateString())).size };
+}
+window.__masryTalk = { mount: mount, weeklySummary: weeklySummary, mascot: mascot, SCENARIOS: SCENARIOS };
