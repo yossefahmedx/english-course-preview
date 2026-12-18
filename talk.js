@@ -80,6 +80,137 @@ function saveAttempt(a) {
   try { localStorage.setItem(STORE_WORDS, JSON.stringify(stats)); } catch (e) {}
 }
 
+/* ---- cloud sync: Supabase, RLS-scoped to auth.uid() ---- */
+const STORE_QUEUE = 'masry.talk.queue.v1';
+const SB_URL = 'https://sglznxfcemnzevemrsxn.supabase.co';
+const SB_KEY = 'sb_publishable_7OcsuMTwmQtVo857pujNnw_PZevMB67';
+let REMOTE = null;        // attempts read from the server; null means not signed in
+let SYNC = 'local';       // 'local' | 'cloud' | 'pending'
+
+function queueGet() { try { return JSON.parse(localStorage.getItem(STORE_QUEUE) || '[]'); } catch (e) { return []; } }
+function queueSet(q) { try { localStorage.setItem(STORE_QUEUE, JSON.stringify(q.slice(-300))); } catch (e) {} }
+function queueAdd(a) { const q = queueGet(); q.push(a); queueSet(q); SYNC = 'pending'; }
+
+async function sbSession() {
+  try { if (window.__masryAuth) return await window.__masryAuth(); } catch (e) {}
+  return null;
+}
+function sbHdr(tok, extra) {
+  const h = { apikey: SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+  if (extra) Object.assign(h, extra);
+  return h;
+}
+function cairoDay(ts) {
+  try { return new Date(ts).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+  catch (e) { return new Date(ts).toISOString().slice(0, 10); }
+}
+function scoreOf(a) { const t = a.total || 0; return t ? Math.round((a.ok || 0) / t * 100) : 0; }
+
+function attemptRow(a, uid) {
+  return {
+    user_id: uid, scenario: a.scenario || 'talk', line_index: a.line || 0,
+    expected_text: a.expected || '', transcript: a.heard || '',
+    mode: a.mode === 'type' ? 'typing' : 'mic',
+    word_flags: (a.words || []).map(w => ({ w: w.w, ok: w.flag === 'ok' || w.flag === 'close' })),
+    score: scoreOf(a), created_at: new Date(a.at || Date.now()).toISOString()
+  };
+}
+
+async function postRow(path, body, tok, prefer) {
+  const r = await fetch(SB_URL + '/rest/v1/' + path, {
+    method: 'POST', headers: sbHdr(tok, { Prefer: prefer || 'return=minimal' }), body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('http_' + r.status);
+  return true;
+}
+
+async function pushWords(uid, tok, a) {
+  const words = (a.words || []).filter(w => w && w.w);
+  if (!words.length) return;
+  const cur = await (await fetch(SB_URL + '/rest/v1/word_stats?select=word,times_seen,times_right,times_wrong&user_id=eq.' + encodeURIComponent(uid), { headers: sbHdr(tok) })).json();
+  const map = {};
+  (Array.isArray(cur) ? cur : []).forEach(r => { map[String(r.word).toLowerCase()] = r; });
+  const rows = {};
+  words.forEach(w => {
+    const k = String(w.w).toLowerCase();
+    const v = rows[k] || map[k] || { times_seen: 0, times_right: 0, times_wrong: 0 };
+    v.times_seen = (v.times_seen || 0) + 1;
+    if (w.flag === 'ok' || w.flag === 'close') v.times_right = (v.times_right || 0) + 1;
+    else v.times_wrong = (v.times_wrong || 0) + 1;
+    rows[k] = v;
+  });
+  const body = Object.keys(rows).map(k => ({
+    user_id: uid, word: k, times_seen: rows[k].times_seen, times_right: rows[k].times_right,
+    times_wrong: rows[k].times_wrong, updated_at: new Date().toISOString()
+  }));
+  await postRow('word_stats?on_conflict=user_id,word', body, tok, 'resolution=merge-duplicates,return=minimal');
+}
+
+async function pushDay(uid, tok, ts) {
+  const day = cairoDay(ts || Date.now());
+  const cur = await (await fetch(SB_URL + '/rest/v1/daily_activity?select=day,lessons,minutes&user_id=eq.' + encodeURIComponent(uid) + '&day=eq.' + day, { headers: sbHdr(tok) })).json();
+  const row = (Array.isArray(cur) && cur[0]) ? cur[0] : { lessons: 0, minutes: 0 };
+  const body = [{ user_id: uid, day: day, lessons: row.lessons || 0, minutes: (row.minutes || 0) + 1, updated_at: new Date().toISOString() }];
+  await postRow('daily_activity?on_conflict=user_id,day', body, tok, 'resolution=merge-duplicates,return=minimal');
+}
+
+async function sendOne(a, s) {
+  await postRow('speaking_attempts', attemptRow(a, s.uid), s.token);
+  await pushWords(s.uid, s.token, a);
+  await pushDay(s.uid, s.token, a.at);
+}
+
+async function pushAttempt(a) {
+  const s = await sbSession();
+  if (!s || !navigator.onLine) { queueAdd(a); return 'queued'; }
+  try {
+    await sendOne(a, s);
+    if (REMOTE) REMOTE.unshift(a);
+    SYNC = queueGet().length ? 'pending' : 'cloud';
+    return 'cloud';
+  } catch (e) { queueAdd(a); return 'queued'; }
+}
+
+async function flushQueue() {
+  const q = queueGet();
+  if (!q.length) return 0;
+  const s = await sbSession();
+  if (!s || !navigator.onLine) return 0;
+  let done = 0;
+  for (let i = 0; i < q.length; i++) {
+    try { await sendOne(q[i], s); done++; } catch (e) { break; }
+  }
+  queueSet(q.slice(done));
+  if (done) { await loadRemote(); }
+  SYNC = queueGet().length ? 'pending' : 'cloud';
+  return done;
+}
+
+async function loadRemote() {
+  const s = await sbSession();
+  if (!s) { REMOTE = null; SYNC = queueGet().length ? 'pending' : 'local'; return false; }
+  try {
+    const rows = await (await fetch(SB_URL + '/rest/v1/speaking_attempts?select=scenario,line_index,expected_text,transcript,mode,word_flags,score,created_at&order=created_at.desc&limit=300', { headers: sbHdr(s.token) })).json();
+    if (!Array.isArray(rows)) throw new Error('bad_rows');
+    REMOTE = rows.map(r => {
+      const words = (r.word_flags || []).map(w => ({ w: w.w, flag: w.ok ? 'ok' : 'miss' }));
+      return {
+        at: Date.parse(r.created_at), scenario: r.scenario, line: r.line_index,
+        expected: r.expected_text, heard: r.transcript, mode: r.mode === 'typing' ? 'type' : 'mic',
+        ok: words.filter(w => w.flag === 'ok').length, total: words.length, words: words
+      };
+    }).reverse();
+    SYNC = queueGet().length ? 'pending' : 'cloud';
+    return true;
+  } catch (e) { REMOTE = null; SYNC = 'local'; return false; }
+}
+
+function reportSourceLine() {
+  if (SYNC === 'cloud') return 'آخر ٧ أيام من تدريب الكلام، محسوب من محاولاتك على حسابك — بيتبعك على أي جهاز.';
+  if (SYNC === 'pending') return 'آخر ٧ أيام من تدريب الكلام، من محاولاتك على الجهاز ده. اللي اتعمل من غير نت هيتزامن لوحده.';
+  return 'آخر ٧ أيام من تدريب الكلام، محسوب من محاولاتك على الجهاز ده.';
+}
+
 function norm(s) {
   return String(s || '')
     .toLowerCase()
@@ -262,6 +393,8 @@ function mount(root) {
   const old = document.getElementById('tk-nav'); if (old) old.remove();
   const navEl = navBar(); navEl.id = 'tk-nav'; document.body.appendChild(navEl);
   const state = { view: 'list', scenario: null, idx: 0, mode: canListen() ? 'mic' : 'type', heard: '', result: null, listening: false, err: '' };
+  loadRemote().then(() => { flushQueue(); }).then(() => { if (state.view === 'report' || state.view === 'list') draw(); }).catch(() => {});
+  window.addEventListener('online', () => { flushQueue().then(n => { if (n) draw(); }).catch(() => {}); });
   let rec = null;
 
   function go(next) { Object.assign(state, next); draw(); }
@@ -337,7 +470,7 @@ function mount(root) {
 
 
   function computeReport() {
-    const all = loadAttempts();
+    const all = REMOTE || loadAttempts();
     const day = 864e5;
     const now = Date.now();
     const from = now - 7 * day;
@@ -372,7 +505,7 @@ function mount(root) {
     box.style.cssText = 'display:flex;flex-direction:column;gap:12px';
     box.innerHTML = `
       <div class="tk-row"><h1>تقريري</h1><button class="tk-pill" data-backlist="1">‹ رجوع</button></div>
-      <div class="tk-small tk-muted" style="margin-top:-4px">آخر ٧ أيام من تدريب الكلام، محسوب من محاولاتك على الجهاز ده.</div>
+      <div class="tk-small tk-muted" style="margin-top:-4px">${reportSourceLine()}</div>
       <div style="display:flex;gap:8px">
         <div class="tk-card" style="flex:1;padding:12px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.5px;color:var(--gold2)">${r.attempts}</div><div class="tk-tiny">محاولة</div></div>
         <div class="tk-card" style="flex:1;padding:12px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.5px;color:var(--gold2)">${r.wordsRight}</div><div class="tk-tiny">كلمة صح</div></div>
@@ -509,11 +642,13 @@ function mount(root) {
     const total = words.length || 1;
     state.result = { words, ok, total, expected, heard };
     state.heard = heard || '';
-    saveAttempt({
+    const att = {
       at: Date.now(), scenario: state.scenario.id, title: state.scenario.title,
       line: state.idx, expected, heard: heard || '', mode: state.mode, ok, total,
       words
-    });
+    };
+    saveAttempt(att);
+    pushAttempt(att);
     draw();
   }
 
