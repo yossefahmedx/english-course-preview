@@ -1,5 +1,5 @@
 /* مصري إنجلش — app shell only. Never caches video, receipts or any server data. */
-const CACHE = 'masry-shell-book8';
+const CACHE = 'masry-shell-book9';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './course-icon-book-192.png', './course-icon-book-512.png', './course-icon-book-maskable-round-512.png', './course-icon-book-180.png'];
 
 self.addEventListener('install', (e) => {
