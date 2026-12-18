@@ -1,6 +1,6 @@
 /* مصري إنجلش — app shell only. Never caches video, receipts or any server data. */
-const CACHE = 'masry-shell-book2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './course-icon-book-192.png', './course-icon-book-512.png', './course-icon-book-maskable-round-512.png', './course-icon-book-180.png'];
+const CACHE = 'masry-shell-book3';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './talk.js', './course-icon-book-192.png', './course-icon-book-512.png', './course-icon-book-maskable-round-512.png', './course-icon-book-180.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
