@@ -302,7 +302,7 @@ function mount(root) {
     const days = Array.from({ length: 7 }, (_, i) => {
       const d = new Date(now - (6 - i) * day);
       const n = all.filter(a => new Date(a.at).toDateString() === d.toDateString()).length;
-      return { label: 'سحنتثرخج'[d.getDay()], n: n };
+      return { label: ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'][d.getDay()], n: n };
     });
     const max = Math.max(1, ...days.map(d => d.n));
     const right = all.reduce((acc, a) => acc + (a.ok || 0), 0);
@@ -316,12 +316,12 @@ function mount(root) {
       <div class="tk-row"><h1>تقريري</h1><button class="tk-pill" data-backlist="1">‹ رجوع</button></div>
       <div class="tk-small tk-muted" style="margin-top:-4px">آخر ٧ أيام من تدريب الكلام، محسوب من محاولاتك على الجهاز ده.</div>
       <div style="display:flex;gap:8px">
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${week.length}</div><div class="tk-tiny">محاولة</div></div>
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${right}</div><div class="tk-tiny">كلمة صح</div></div>
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${days.filter(d => d.n > 0).length}</div><div class="tk-tiny">يوم متدرّب</div></div>
+        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(week.length)}</div><div class="tk-tiny">محاولة</div></div>
+        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(right)}</div><div class="tk-tiny">كلمة صح</div></div>
+        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(days.filter(d => d.n > 0).length)}</div><div class="tk-tiny">يوم متدرّب</div></div>
       </div>
       <div class="tk-card">
-        <div class="tk-row"><div class="tk-tiny"><span class="tk-tick"></span>الالتزام</div><div class="tk-tiny" style="color:var(--gold2)">${days.filter(d => d.n > 0).length} من ٧</div></div>
+        <div class="tk-row"><div class="tk-tiny"><span class="tk-tick"></span>الالتزام</div><div class="tk-tiny" style="color:var(--gold2)">${ar(days.filter(d => d.n > 0).length)} من ٧</div></div>
         <div style="display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px">
           ${days.map(d => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%">
             <div style="width:100%;border-radius:6px 6px 3px 3px;height:${Math.max(4, Math.round(d.n / max * 62))}px;background:${d.n ? 'linear-gradient(180deg,rgba(233,161,59,.85),rgba(233,161,59,.28))' : 'rgba(255,241,214,.1)'}"></div>
@@ -505,6 +505,7 @@ function mount(root) {
   };
 }
 
+function ar(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
