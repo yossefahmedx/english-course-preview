@@ -57,39 +57,47 @@ const ICONS = {
   plane: '<path d="M2 16l20-6-3 6-4 1-2 4-2-3-4 1z"/>'
 };
 
-const STORE_ATTEMPTS = 'masry.talk.attempts.v1';
-const STORE_WORDS = 'masry.talk.words.v1';
-const STORE_NUDGE = 'masry.talk.nudge.v1';
-
-function loadAttempts() {
-  try { return JSON.parse(localStorage.getItem(STORE_ATTEMPTS) || '[]'); } catch (e) { return []; }
-}
-function saveAttempt(a) {
-  const all = loadAttempts();
-  all.push(a);
-  try { localStorage.setItem(STORE_ATTEMPTS, JSON.stringify(all.slice(-400))); } catch (e) {}
-  // word stats
-  let stats = {};
-  try { stats = JSON.parse(localStorage.getItem(STORE_WORDS) || '{}'); } catch (e) { stats = {}; }
-  (a.words || []).forEach(w => {
-    const k = w.w.toLowerCase();
-    const cur = stats[k] || { ok: 0, wrong: 0 };
-    if (w.flag === 'ok' || w.flag === 'close') cur.ok++; else cur.wrong++;
-    stats[k] = cur;
-  });
-  try { localStorage.setItem(STORE_WORDS, JSON.stringify(stats)); } catch (e) {}
-}
-
-/* ---- cloud sync: Supabase, RLS-scoped to auth.uid() ---- */
-const STORE_QUEUE = 'masry.talk.queue.v1';
+const STORE_ATTEMPTS = 'masry.talk.attempts.v2';
+const STORE_WORDS = 'masry.talk.words.v2';
+const STORE_NUDGE = 'masry.talk.nudge.v2';
+const STORE_QUEUE = 'masry.talk.queue.v2';
+const STORE_CLOUD = 'masry.talk.cloud.v2';
 const SB_URL = 'https://sglznxfcemnzevemrsxn.supabase.co';
 const SB_KEY = 'sb_publishable_7OcsuMTwmQtVo857pujNnw_PZevMB67';
-let REMOTE = null;        // attempts read from the server; null means not signed in
-let SYNC = 'local';       // 'local' | 'cloud' | 'pending'
-
-function queueGet() { try { return JSON.parse(localStorage.getItem(STORE_QUEUE) || '[]'); } catch (e) { return []; } }
-function queueSet(q) { try { localStorage.setItem(STORE_QUEUE, JSON.stringify(q.slice(-300))); } catch (e) {} }
-function queueAdd(a) { const q = queueGet(); q.push(a); queueSet(q); SYNC = 'pending'; }
+// undefined = identity is being checked; null = private guest workspace, never synced.
+let owner, REMOTE = null, SYNC = 'local', scopeVersion = 0;
+const key = (store, uid) => store + ':' + (uid == null ? 'guest' : 'account:' + uid);
+function readStore(store, uid, fallback) {
+  if (uid === undefined) return fallback;
+  try { return JSON.parse(localStorage.getItem(key(store, uid))) ?? fallback; } catch { return fallback; }
+}
+function writeStore(store, uid, value) {
+  if (uid === undefined) return false;
+  try { localStorage.setItem(key(store, uid), JSON.stringify(value)); return true; } catch { return false; }
+}
+function loadAttempts() {
+  const saved = readStore(STORE_ATTEMPTS, owner, []);
+  const cached = readStore(STORE_CLOUD, owner, null);
+  const base = REMOTE || cached;
+  if (!base) return saved.slice().sort((a, b) => a.at - b.at);
+  const fingerprint = a => `${a.at}:${a.scenario}:${a.line}`;
+  const seen = new Set(base.map(fingerprint));
+  return [...base, ...queueGet(owner).filter(a => !seen.has(fingerprint(a)))].sort((a, b) => a.at - b.at);
+}
+function saveAttempt(a) {
+  const uid = a.owner;
+  const all = readStore(STORE_ATTEMPTS, uid, []);
+  writeStore(STORE_ATTEMPTS, uid, [...all, a].slice(-400));
+  const stats = readStore(STORE_WORDS, uid, {});
+  (a.words || []).forEach(w => {
+    const k = w.w.toLowerCase();
+    const cur = Object.hasOwn(stats, k) ? stats[k] : { ok: 0, wrong: 0 };
+    if (w.flag === 'ok' || w.flag === 'close') cur.ok++; else cur.wrong++;
+    Object.defineProperty(stats, k, {value:cur, writable:true, enumerable:true, configurable:true});
+  });
+  writeStore(STORE_WORDS, uid, stats);
+}
+function queueGet(uid) { return uid ? readStore(STORE_QUEUE, uid, []).filter(a => a.owner === uid && a.qid) : []; }
 
 async function sbSession() {
   try { if (window.__masryAuth) return await window.__masryAuth(); } catch (e) {}
@@ -104,21 +112,21 @@ function cairoDay(ts) {
   try { return new Date(ts).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
   catch (e) { return new Date(ts).toISOString().slice(0, 10); }
 }
-const STORE_LESSONS = 'masry.talk.lessons.v1';
-function lessonMap() { try { return JSON.parse(localStorage.getItem(STORE_LESSONS) || '{}'); } catch (e) { return {}; } }
+const STORE_LESSONS = 'masry.talk.lessons.v2';
+function lessonMap(uid) { return readStore(STORE_LESSONS, uid, {}); }
 function lessonIsNew(a) {
   if (!a || !a.lastLine) return false;
-  const list = lessonMap()[cairoDay(a.at || Date.now())] || [];
+  const list = lessonMap(a.owner)[cairoDay(a.at || Date.now())] || [];
   return list.indexOf(a.scenario) === -1;
 }
 function lessonMark(a) {
-  const m = lessonMap(), d = cairoDay(a.at || Date.now());
+  const m = lessonMap(a.owner), d = cairoDay(a.at || Date.now());
   const list = m[d] || [];
   if (list.indexOf(a.scenario) === -1) list.push(a.scenario);
   m[d] = list;
   const keep = Object.keys(m).sort().slice(-14), out = {};
   keep.forEach(k => { out[k] = m[k]; });
-  try { localStorage.setItem(STORE_LESSONS, JSON.stringify(out)); } catch (e) {}
+  writeStore(STORE_LESSONS, a.owner, out);
 }
 function scoreOf(a) { const t = a.total || 0; return t ? Math.round((a.ok || 0) / t * 100) : 0; }
 
@@ -171,6 +179,7 @@ async function pushDay(uid, tok, ts, addLesson) {
 }
 
 async function sendOne(a, s) {
+  if (!s?.uid || a.owner !== s.uid) throw new Error('account_mismatch');
   const isLesson = lessonIsNew(a);
   await postRow('speaking_attempts', attemptRow(a, s.uid), s.token);
   await pushWords(s.uid, s.token, a);
@@ -178,61 +187,67 @@ async function sendOne(a, s) {
   if (a.lastLine) lessonMark(a);
 }
 
-async function pushAttempt(a) {
-  const s = await sbSession();
-  if (!s || !navigator.onLine) { queueAdd(a); return 'queued'; }
-  try {
-    await sendOne(a, s);
-    if (REMOTE) REMOTE.unshift(a);
-    SYNC = queueGet().length ? 'pending' : 'cloud';
-    return 'cloud';
-  } catch (e) { queueAdd(a); return 'queued'; }
+function pushAttempt(a) {
+  const uid = a.owner;
+  if (!uid) return;
+  if (!writeStore(STORE_QUEUE, uid, [...queueGet(uid), a])) return;
+  if (owner === uid) SYNC = 'pending';
+  return flushQueue(uid);
 }
 
-let FLUSH_P = null, LOAD_P = null;
-
-function flushQueue() {
-  if (!FLUSH_P) { FLUSH_P = _flush().then(r => { FLUSH_P = null; return r; }, () => { FLUSH_P = null; return 0; }); }
-  return FLUSH_P;
-}
-
-async function _flush() {
-  let q = queueGet();
-  if (!q.length) return 0;
-  const s = await sbSession();
-  if (!s || !navigator.onLine) return 0;
-  let done = 0;
-  while (q.length) {
-    try { await sendOne(q[0], s); } catch (e) { break; }
-    q = q.slice(1); queueSet(q); done++;
+const flights = new Map();
+function flushQueue(uid = owner) {
+  if (!uid || owner !== uid || !navigator.onLine) return Promise.resolve(0);
+  if (!flights.has(uid)) {
+    const work = () => _flush(uid);
+    const flight = (navigator.locks ? navigator.locks.request('masry-talk-flush:' + uid, work) : work())
+      .catch(() => 0).finally(() => flights.delete(uid));
+    flights.set(uid, flight);
   }
-  if (done) { await loadRemote(); }
-  SYNC = queueGet().length ? 'pending' : 'cloud';
+  return flights.get(uid);
+}
+
+async function _flush(uid) {
+  const version = scopeVersion;
+  let done = 0;
+  while (owner === uid && scopeVersion === version && navigator.onLine) {
+    const a = queueGet(uid)[0];
+    if (!a) break;
+    const s = await sbSession();
+    if (s?.uid !== uid || owner !== uid || scopeVersion !== version) break;
+    try { await sendOne(a, s); } catch { break; }
+    if (!writeStore(STORE_QUEUE, uid, queueGet(uid).filter(x => x.qid !== a.qid))) break;
+    done++;
+  }
+  if (done && owner === uid && scopeVersion === version) await loadRemote();
   return done;
 }
 
-function loadRemote() {
-  if (!LOAD_P) { LOAD_P = _loadRemote().then(r => { LOAD_P = null; return r; }, () => { LOAD_P = null; return false; }); }
-  return LOAD_P;
-}
-
-async function _loadRemote() {
+async function loadRemote() {
+  const uid = owner, version = scopeVersion;
+  if (!uid || !navigator.onLine) return false;
   const s = await sbSession();
-  if (!s) { REMOTE = null; SYNC = queueGet().length ? 'pending' : 'local'; return false; }
+  if (s?.uid !== uid || scopeVersion !== version) return false;
   try {
-    const rows = await (await fetch(SB_URL + '/rest/v1/speaking_attempts?select=scenario,line_index,expected_text,transcript,mode,word_flags,score,created_at&order=created_at.desc&limit=300', { headers: sbHdr(s.token) })).json();
-    if (!Array.isArray(rows)) throw new Error('bad_rows');
-    REMOTE = rows.map(r => {
+    const url = SB_URL + '/rest/v1/speaking_attempts?select=scenario,line_index,expected_text,mode,word_flags,score,created_at&user_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc&limit=300';
+    const res = await fetch(url, {headers:sbHdr(s.token)});
+    if (!res.ok) throw new Error('report_unavailable');
+    const rows = await res.json();
+    if (!Array.isArray(rows) || scopeVersion !== version || owner !== uid) return false;
+    const report = rows.map(r => {
       const words = (r.word_flags || []).map(w => ({ w: w.w, flag: w.ok ? 'ok' : 'miss' }));
       return {
         at: Date.parse(r.created_at), scenario: r.scenario, line: r.line_index,
-        expected: r.expected_text, heard: r.transcript, mode: r.mode === 'typing' ? 'type' : 'mic',
-        ok: words.filter(w => w.flag === 'ok').length, total: words.length, words: words
+        title: SCENARIOS.find(x => x.id === r.scenario)?.title || '',
+        expected: r.expected_text, mode: r.mode === 'typing' ? 'type' : 'mic',
+        ok: words.filter(w => w.flag === 'ok').length, total: words.length, words
       };
     }).reverse();
-    SYNC = queueGet().length ? 'pending' : 'cloud';
+    writeStore(STORE_CLOUD, uid, report);
+    REMOTE = report;
+    SYNC = queueGet(uid).length ? 'pending' : 'cloud';
     return true;
-  } catch (e) { REMOTE = null; SYNC = 'local'; return false; }
+  } catch { return false; }
 }
 
 function reportSourceLine() {
@@ -300,8 +315,7 @@ function daysSinceLast() {
 function nudgeState() {
   const d = daysSinceLast();
   if (d === null || d < 2) return null;
-  let seen = '';
-  try { seen = localStorage.getItem(STORE_NUDGE) || ''; } catch (e) {}
+  const seen = readStore(STORE_NUDGE, owner, '');
   const today = new Date().toDateString();
   if (seen === today) return null;
   return { days: d };
@@ -418,14 +432,43 @@ function navBar() {
   return nav;
 }
 
+let activeUnmount = null;
 function mount(root) {
+  activeUnmount?.();
   ensureCss();
   const old = document.getElementById('tk-nav'); if (old) old.remove();
   const navEl = navBar(); navEl.id = 'tk-nav'; document.body.appendChild(navEl);
   const state = { view: 'list', scenario: null, idx: 0, mode: canListen() ? 'mic' : 'type', heard: '', result: null, listening: false, err: '' };
-  loadRemote().then(() => { flushQueue(); }).then(() => { if (state.view === 'report' || state.view === 'list') draw(); }).catch(() => {});
-  window.addEventListener('online', () => { flushQueue().then(n => { if (n) draw(); }).catch(() => {}); });
-  let rec = null;
+  let rec = null, alive = true;
+  function abandonCapture() {
+    if (!rec) return;
+    rec.onstart = rec.onresult = rec.onerror = rec.onend = null;
+    try { rec.abort(); } catch {}
+    rec = null;
+  }
+  async function refreshAccount(reset) {
+    if (!alive) return;
+    if (reset) {
+      ++scopeVersion; owner = undefined; REMOTE = null; SYNC = 'local';
+      abandonCapture();
+      Object.assign(state, {view:'list', scenario:null, result:null, heard:'', listening:false, err:''});
+      draw();
+    }
+    const version = scopeVersion;
+    const session = await sbSession();
+    if (!alive || scopeVersion !== version) return;
+    const next = session?.uid || null;
+    if (!reset && owner !== next) { await refreshAccount(true); return; }
+    owner = next;
+    SYNC = queueGet(owner).length ? 'pending' : 'local';
+    if (state.view !== 'talk') draw();
+    if (owner) { const count = await flushQueue(owner); if (!count) await loadRemote(); }
+    if (alive && scopeVersion === version && state.view !== 'talk') draw();
+  }
+  const onOnline = () => { void refreshAccount(false); };
+  const onStorage = ev => { if (!ev.key || /-auth-token$/.test(ev.key)) void refreshAccount(true); };
+  window.addEventListener('online', onOnline);
+  window.addEventListener('storage', onStorage);
 
   function go(next) { Object.assign(state, next); draw(); }
 
@@ -434,6 +477,7 @@ function mount(root) {
     const wrap = document.createElement('div');
     wrap.className = 'tk';
     root.appendChild(wrap);
+    if (owner === undefined) { wrap.textContent = 'لحظة، بنراجع حسابك…'; return; }
     if (state.view === 'list') wrap.appendChild(viewList());
     else if (state.view === 'report') wrap.appendChild(viewReport());
     else wrap.appendChild(viewTalk());
@@ -484,7 +528,7 @@ function mount(root) {
     });
     const nl = box.querySelector('[data-nudge-later]');
     if (nl) nl.addEventListener('click', () => {
-      try { localStorage.setItem(STORE_NUDGE, new Date().toDateString()); } catch (e) {}
+      writeStore(STORE_NUDGE, owner, new Date().toDateString());
       draw();
     });
     const rb = box.querySelector('[data-report]');
@@ -500,7 +544,7 @@ function mount(root) {
 
 
   function computeReport() {
-    const all = REMOTE || loadAttempts();
+    const all = loadAttempts();
     const day = 864e5;
     const now = Date.now();
     const from = now - 7 * day;
@@ -549,8 +593,8 @@ function mount(root) {
             <div class="tk-tiny" style="margin-top:6px">${b.label}</div></div>`).join('')}
         </div>
       </div>
-      ${r.strong.length ? `<div class="tk-card" style="border-color:rgba(79,191,139,.3)"><div class="tk-tiny" style="color:#B9EFD5"><span class="tk-tick" style="background:#4FBF8B"></span>اتحسنت في</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${r.strong.join(' · ')}</div></div>` : ''}
-      ${r.weak.length ? `<div class="tk-card" style="border-color:rgba(240,179,87,.3)"><div class="tk-tiny" style="color:#F8DCA9"><span class="tk-tick" style="background:#F0B357"></span>محتاج شغل</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${r.weak.join(' · ')}</div><div class="tk-tiny" style="margin-top:9px">اتدرب عليهم في «في المطعم» أو «التعارف».</div></div>` : ''}
+      ${r.strong.length ? `<div class="tk-card" style="border-color:rgba(79,191,139,.3)"><div class="tk-tiny" style="color:#B9EFD5"><span class="tk-tick" style="background:#4FBF8B"></span>اتحسنت في</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${r.strong.map(escapeHtml).join(' · ')}</div></div>` : ''}
+      ${r.weak.length ? `<div class="tk-card" style="border-color:rgba(240,179,87,.3)"><div class="tk-tiny" style="color:#F8DCA9"><span class="tk-tick" style="background:#F0B357"></span>محتاج شغل</div><div class="tk-small" style="margin-top:7px;direction:ltr;text-align:left">${r.weak.map(escapeHtml).join(' · ')}</div><div class="tk-tiny" style="margin-top:9px">اتدرب عليهم في «في المطعم» أو «التعارف».</div></div>` : ''}
       ${!r.all.length ? '<div class="tk-card"><div class="tk-small tk-muted">لسه مفيش محاولات. ابدأ موقف من «اتكلم معايا» وأول تقرير هيظهر هنا.</div></div>' : ''}
       <div class="tk-spacer"></div>
       <button class="tk-btn" data-backlist="1" style="margin-bottom:10px">ارجع للمواقف</button>
@@ -605,7 +649,7 @@ function mount(root) {
     }
     return `<div class="tk-card" style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px">
       <div class="tk-wave">${Array.from({ length: 18 }, (_, i) => `<i style="height:${8 + ((i * 7) % 16)}px;animation-delay:${i * 0.05}s"></i>`).join('')}</div>
-      <div class="tk-tiny" style="text-align:center;max-width:290px;color:#C9BDA6;line-height:1.7"><span class="tk-tick"></span>اللي بيتحفظ هو الكلام اللي المتصفح سمعه — نص بس، مش تسجيل صوت — مربوط بحسابك، وبيتبني منه تقريرك.</div>
+      <div class="tk-tiny" style="text-align:center;max-width:290px;color:#C9BDA6;line-height:1.7"><span class="tk-tick"></span>${owner ? 'بنحفظ الكلام اللي المتصفح سمعه كنص على حسابك عشان نعمل تقريرك، مش تسجيل صوت.' : 'بنحفظ الكلام اللي المتصفح سمعه كنص على الجهاز ده عشان نعمل تقريرك، مش تسجيل صوت.'}</div>
       <button class="tk-mic" data-mic="1" aria-label="اتكلم">
         <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#241806" stroke-width="1.7"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
       </button>
@@ -667,6 +711,7 @@ function mount(root) {
   }
 
   function doMark(heard) {
+    if (!alive || owner === undefined || state.view !== 'talk') return;
     const expected = currentLine().en;
     const words = markWords(expected, heard || '');
     const ok = words.filter(w => w.flag === 'ok' || w.flag === 'close').length;
@@ -674,7 +719,7 @@ function mount(root) {
     state.result = { words, ok, total, expected, heard };
     state.heard = heard || '';
     const att = {
-      at: Date.now(), scenario: state.scenario.id, title: state.scenario.title,
+      owner, qid: crypto.randomUUID(), at: Date.now(), scenario: state.scenario.id, title: state.scenario.title,
       line: state.idx, expected, heard: heard || '', mode: state.mode, ok, total,
       words, lastLine: state.idx === (state.scenario.lines.length - 1)
     };
@@ -719,14 +764,20 @@ function mount(root) {
     }
   }
 
-  draw();
-  return {
+  void refreshAccount(true);
+  const mountedTalk = {
     unmount() {
-      try { const n = document.getElementById('tk-nav'); if (n) n.remove(); } catch (e) {}
-      try { if (rec) rec.stop(); } catch (e) {}
+      if (!alive) return;
+      alive = false; ++scopeVersion; owner = undefined; REMOTE = null; SYNC = 'local';
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('storage', onStorage);
+      navEl.remove();
+      abandonCapture();
       try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
     }
   };
+  activeUnmount = mountedTalk.unmount;
+  return mountedTalk;
 }
 
 function ar(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
@@ -746,4 +797,4 @@ function weeklySummary() {
   const strong = Object.entries(stats).filter(([, v]) => v.ok >= 2 && v.wrong === 0).slice(0, 5).map(([w]) => w);
   return { attempts: week.length, weak, strong, days: new Set(week.map(a => new Date(a.at).toDateString())).size };
 }
-window.__masryTalk = { mount: mount, weeklySummary: weeklySummary, mascot: mascot, SCENARIOS: SCENARIOS, sync: { pushAttempt: pushAttempt, loadRemote: loadRemote, flushQueue: flushQueue, lessonIsNew: lessonIsNew, state: function () { return SYNC; } } };
+window.__masryTalk = { mount: mount, weeklySummary: weeklySummary, mascot: mascot, SCENARIOS: SCENARIOS };
