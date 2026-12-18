@@ -104,6 +104,22 @@ function cairoDay(ts) {
   try { return new Date(ts).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
   catch (e) { return new Date(ts).toISOString().slice(0, 10); }
 }
+const STORE_LESSONS = 'masry.talk.lessons.v1';
+function lessonMap() { try { return JSON.parse(localStorage.getItem(STORE_LESSONS) || '{}'); } catch (e) { return {}; } }
+function lessonIsNew(a) {
+  if (!a || !a.lastLine) return false;
+  const list = lessonMap()[cairoDay(a.at || Date.now())] || [];
+  return list.indexOf(a.scenario) === -1;
+}
+function lessonMark(a) {
+  const m = lessonMap(), d = cairoDay(a.at || Date.now());
+  const list = m[d] || [];
+  if (list.indexOf(a.scenario) === -1) list.push(a.scenario);
+  m[d] = list;
+  const keep = Object.keys(m).sort().slice(-14), out = {};
+  keep.forEach(k => { out[k] = m[k]; });
+  try { localStorage.setItem(STORE_LESSONS, JSON.stringify(out)); } catch (e) {}
+}
 function scoreOf(a) { const t = a.total || 0; return t ? Math.round((a.ok || 0) / t * 100) : 0; }
 
 function attemptRow(a, uid) {
@@ -146,18 +162,20 @@ async function pushWords(uid, tok, a) {
   await postRow('word_stats?on_conflict=user_id,word', body, tok, 'resolution=merge-duplicates,return=minimal');
 }
 
-async function pushDay(uid, tok, ts) {
+async function pushDay(uid, tok, ts, addLesson) {
   const day = cairoDay(ts || Date.now());
   const cur = await (await fetch(SB_URL + '/rest/v1/daily_activity?select=day,lessons,minutes&user_id=eq.' + encodeURIComponent(uid) + '&day=eq.' + day, { headers: sbHdr(tok) })).json();
   const row = (Array.isArray(cur) && cur[0]) ? cur[0] : { lessons: 0, minutes: 0 };
-  const body = [{ user_id: uid, day: day, lessons: row.lessons || 0, minutes: (row.minutes || 0) + 1, updated_at: new Date().toISOString() }];
+  const body = [{ user_id: uid, day: day, lessons: (row.lessons || 0) + (addLesson ? 1 : 0), minutes: (row.minutes || 0) + 1, updated_at: new Date().toISOString() }];
   await postRow('daily_activity?on_conflict=user_id,day', body, tok, 'resolution=merge-duplicates,return=minimal');
 }
 
 async function sendOne(a, s) {
+  const isLesson = lessonIsNew(a);
   await postRow('speaking_attempts', attemptRow(a, s.uid), s.token);
   await pushWords(s.uid, s.token, a);
-  await pushDay(s.uid, s.token, a.at);
+  await pushDay(s.uid, s.token, a.at, isLesson);
+  if (a.lastLine) lessonMark(a);
 }
 
 async function pushAttempt(a) {
@@ -171,22 +189,34 @@ async function pushAttempt(a) {
   } catch (e) { queueAdd(a); return 'queued'; }
 }
 
-async function flushQueue() {
-  const q = queueGet();
+let FLUSH_P = null, LOAD_P = null;
+
+function flushQueue() {
+  if (!FLUSH_P) { FLUSH_P = _flush().then(r => { FLUSH_P = null; return r; }, () => { FLUSH_P = null; return 0; }); }
+  return FLUSH_P;
+}
+
+async function _flush() {
+  let q = queueGet();
   if (!q.length) return 0;
   const s = await sbSession();
   if (!s || !navigator.onLine) return 0;
   let done = 0;
-  for (let i = 0; i < q.length; i++) {
-    try { await sendOne(q[i], s); done++; } catch (e) { break; }
+  while (q.length) {
+    try { await sendOne(q[0], s); } catch (e) { break; }
+    q = q.slice(1); queueSet(q); done++;
   }
-  queueSet(q.slice(done));
   if (done) { await loadRemote(); }
   SYNC = queueGet().length ? 'pending' : 'cloud';
   return done;
 }
 
-async function loadRemote() {
+function loadRemote() {
+  if (!LOAD_P) { LOAD_P = _loadRemote().then(r => { LOAD_P = null; return r; }, () => { LOAD_P = null; return false; }); }
+  return LOAD_P;
+}
+
+async function _loadRemote() {
   const s = await sbSession();
   if (!s) { REMOTE = null; SYNC = queueGet().length ? 'pending' : 'local'; return false; }
   try {
@@ -645,7 +675,7 @@ function mount(root) {
     const att = {
       at: Date.now(), scenario: state.scenario.id, title: state.scenario.title,
       line: state.idx, expected, heard: heard || '', mode: state.mode, ok, total,
-      words
+      words, lastLine: state.idx === (state.scenario.lines.length - 1)
     };
     saveAttempt(att);
     pushAttempt(att);
@@ -715,4 +745,4 @@ function weeklySummary() {
   const strong = Object.entries(stats).filter(([, v]) => v.ok >= 2 && v.wrong === 0).slice(0, 5).map(([w]) => w);
   return { attempts: week.length, weak, strong, days: new Set(week.map(a => new Date(a.at).toDateString())).size };
 }
-window.__masryTalk = { mount: mount, weeklySummary: weeklySummary, mascot: mascot, SCENARIOS: SCENARIOS };
+window.__masryTalk = { mount: mount, weeklySummary: weeklySummary, mascot: mascot, SCENARIOS: SCENARIOS, sync: { pushAttempt: pushAttempt, loadRemote: loadRemote, flushQueue: flushQueue, lessonIsNew: lessonIsNew, state: function () { return SYNC; } } };
