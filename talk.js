@@ -153,7 +153,7 @@ function mascot(mood, size) {
 }
 
 const CSS = `
-.tk{--gold:#E9A13B;--gold2:#F3BB6A;--cream:#F3E6CE;--muted:#B9AE9B;--dim:#8F8577;--line:rgba(255,241,214,.12);--line2:rgba(255,241,214,.2);--green:#4FBF8B;--amber:#F0B357;--red:#E0735F;padding:0 16px 96px;display:flex;flex-direction:column;gap:12px;color:var(--cream)}
+.tk{padding-top:12px;--gold:#E9A13B;--gold2:#F3BB6A;--cream:#F3E6CE;--muted:#B9AE9B;--dim:#8F8577;--line:rgba(255,241,214,.12);--line2:rgba(255,241,214,.2);--green:#4FBF8B;--amber:#F0B357;--red:#E0735F;padding:0 16px 96px;display:flex;flex-direction:column;gap:12px;color:var(--cream)}
 .tk *{box-sizing:border-box}
 .tk h1,.tk .tk-h{font-family:'Alexandria',sans-serif;font-weight:600;margin:0;font-size:19px}
 .tk .tk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -187,6 +187,10 @@ const CSS = `
 .tk .tk-prog{height:5px;border-radius:3px;background:rgba(255,241,214,.12);overflow:hidden}
 .tk .tk-prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:3px}
 .tk .tk-spacer{flex:1;min-height:6px}
+.tknav{position:fixed;inset-inline:0;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-around;background:rgba(13,11,8,.96);border-top:1px solid rgba(255,241,214,.12);z-index:60;padding-bottom:env(safe-area-inset-bottom)}
+.tknav button{background:none;border:0;color:#8F8577;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 8px}
+.tknav button.on{color:#E9A13B}
+.tknav svg{width:21px;height:21px}
 `;
 
 let mounted = false;
@@ -222,8 +226,25 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 function canListen() { return !!SR; }
 
 // ---------- views ----------
+const NAV = [
+  { to: '/', label: 'الرئيسية', d: 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+  { to: '/lesson', label: 'الدرس', d: 'M4 5h16v14H4zM8 9h8M8 13h5' },
+  { to: '/talk', label: 'اتكلم معايا', d: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4' },
+  { to: '/progress', label: 'تقدمي', d: 'M4 19V9M10 19V5M16 19v-7M20 19H3' },
+  { to: '/account', label: 'حسابي', d: 'M12 4.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM5 20c0-3.4 3.1-6 7-6s7 2.6 7 6' }
+];
+function navBar() {
+  const nav = document.createElement('div');
+  nav.className = 'tknav';
+  nav.innerHTML = NAV.map(n => `<button data-go="${n.to}" class="${n.to === '/talk' ? 'on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${n.d}"/></svg><span>${n.label}</span></button>`).join('');
+  nav.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { location.hash = b.getAttribute('data-go'); }));
+  return nav;
+}
+
 function mount(root) {
   ensureCss();
+  const old = document.getElementById('tk-nav'); if (old) old.remove();
+  const navEl = navBar(); navEl.id = 'tk-nav'; document.body.appendChild(navEl);
   const state = { view: 'list', scenario: null, idx: 0, mode: canListen() ? 'mic' : 'type', heard: '', result: null, listening: false, err: '' };
   let rec = null;
 
@@ -429,6 +450,7 @@ function mount(root) {
   draw();
   return {
     unmount() {
+      try { const n = document.getElementById('tk-nav'); if (n) n.remove(); } catch (e) {}
       try { if (rec) rec.stop(); } catch (e) {}
       try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
     }
