@@ -374,12 +374,12 @@ function mount(root) {
       <div class="tk-row"><h1>تقريري</h1><button class="tk-pill" data-backlist="1">‹ رجوع</button></div>
       <div class="tk-small tk-muted" style="margin-top:-4px">آخر ٧ أيام من تدريب الكلام، محسوب من محاولاتك على الجهاز ده.</div>
       <div style="display:flex;gap:8px">
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(r.attempts)}</div><div class="tk-tiny">محاولة</div></div>
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(r.wordsRight)}</div><div class="tk-tiny">كلمة صح</div></div>
-        <div class="tk-card" style="flex:1;padding:11px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:18px;color:var(--gold2)">${ar(r.daysActive)}</div><div class="tk-tiny">يوم متدرّب</div></div>
+        <div class="tk-card" style="flex:1;padding:12px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.5px;color:var(--gold2)">${r.attempts}</div><div class="tk-tiny">محاولة</div></div>
+        <div class="tk-card" style="flex:1;padding:12px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.5px;color:var(--gold2)">${r.wordsRight}</div><div class="tk-tiny">كلمة صح</div></div>
+        <div class="tk-card" style="flex:1;padding:12px 8px;text-align:center"><div style="font-family:'Alexandria';font-size:23px;font-weight:700;line-height:1.1;letter-spacing:.5px;color:var(--gold2)">${r.daysActive}</div><div class="tk-tiny">يوم متدرّب</div></div>
       </div>
       <div class="tk-card">
-        <div class="tk-row"><div class="tk-tiny"><span class="tk-tick"></span>الالتزام</div><div class="tk-tiny" style="color:var(--gold2)">${ar(r.daysActive)} من ٧</div></div>
+        <div class="tk-row"><div class="tk-tiny"><span class="tk-tick"></span>الالتزام</div><div class="tk-tiny" style="color:var(--gold2)">${r.daysActive} من 7</div></div>
         <div style="display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:12px">
           ${r.bars.map(b => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%">
             <div style="width:100%;border-radius:6px 6px 3px 3px;height:${Math.max(4, Math.round(b.n / max * 62))}px;background:${b.n ? 'linear-gradient(180deg,rgba(233,161,59,.85),rgba(233,161,59,.28))' : 'rgba(255,241,214,.1)'}"></div>
